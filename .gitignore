@@ -50,3 +50,9 @@ sync.md
 
 # Skill Lock
 skills-lock.json
+
+# Development certificate
+devcert.pfx
+
+# Tauri Build Artifacts
+*.msix
