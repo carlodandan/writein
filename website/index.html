@@ -28,10 +28,11 @@
     <meta property="og:url" content="https://writein.pages.dev/" />
     <meta property="og:title" content="WriteIn — Private Desktop Studio for Fiction Writers" />
     <meta property="og:description" content="Private, offline-first desktop studio for novelists. Organize manuscripts, map character relationship webs, and compile to standard MS Word (.docx)." />
-    <meta property="og:image" content="https://writein.pages.dev/writein_logo.png" />
+    <meta property="og:image" content="https://writein.pages.dev/og-image.webp" />
+    <meta property="og:image:type" content="image/webp" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="WriteIn — Private Desktop Studio for Novelists" />
+    <meta property="og:image:alt" content="WriteIn — Private Desktop Studio for Fiction Writers" />
     <meta property="og:site_name" content="WriteIn" />
     <meta property="og:locale" content="en_US" />
 
@@ -40,8 +41,8 @@
     <meta name="twitter:url" content="https://writein.pages.dev/" />
     <meta name="twitter:title" content="WriteIn — Private Desktop Studio for Fiction Writers" />
     <meta name="twitter:description" content="Private, offline-first desktop studio for novelists. Organize manuscripts, map character relationship webs, and compile to standard MS Word (.docx)." />
-    <meta name="twitter:image" content="https://writein.pages.dev/writein_logo.png" />
-    <meta name="twitter:image:alt" content="WriteIn — Private Desktop Studio for Novelists" />
+    <meta name="twitter:image" content="https://writein.pages.dev/og-image.webp" />
+    <meta name="twitter:image:alt" content="WriteIn — Private Desktop Studio for Fiction Writers" />
 
     <!-- Favicon & Icons -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -60,60 +61,70 @@
       rel="stylesheet"
     />
 
-    <!-- Schema.org Application & WebSite Metadata -->
+    <!-- Schema.org Application, Organization & WebSite Metadata -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "SoftwareApplication",
-            "@id": "https://writein.pages.dev/#software",
-            "name": "WriteIn",
-            "url": "https://writein.pages.dev/",
-            "operatingSystem": "Windows 10, Windows 11, macOS 10.13+, Linux",
-            "applicationCategory": "ProductivityApplication",
-            "applicationSubCategory": "WordProcessor, TextEditor",
-            "softwareVersion": "4.3.1",
-            "offers": {
-              "@type": "Offer",
-              "price": "0",
-              "priceCurrency": "USD",
-              "availability": "https://schema.org/InStock"
-            },
-            "description": "Offline-first desktop writing and manuscript management software for novelists, fiction writers, and worldbuilders.",
-            "image": "https://writein.pages.dev/writein_logo.png",
-            "screenshot": "https://writein.pages.dev/projectpage.webp",
-            "downloadUrl": "https://github.com/carlodandan/writein/releases",
-            "author": {
-              "@type": "Organization",
-              "name": "WriteIn",
-              "url": "https://writein.pages.dev/"
-            },
-            "publisher": {
-              "@type": "Organization",
-              "name": "WriteIn",
-              "url": "https://writein.pages.dev/"
-            },
-            "featureList": [
-              "100% Offline Local SQLite Storage",
-              "Infinite Character Relationship Web",
-              "Multi-Act Manuscript Organization",
-              "Word Count Goals and Session Tracking",
-              "Direct MS Word (.docx) Manuscript Compilation",
-              "Story Bible and Worldbuilding Timeline"
-            ]
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://writein.pages.dev/#website",
-            "name": "WriteIn",
-            "url": "https://writein.pages.dev/",
-            "description": "The private desktop studio for long-form fiction writers and novelists.",
-            "publisher": {
-              "@id": "https://writein.pages.dev/#software"
-            }
-          }
+        "@type": "SoftwareApplication",
+        "@id": "https://writein.pages.dev/#software",
+        "name": "WriteIn",
+        "url": "https://writein.pages.dev/",
+        "operatingSystem": "Windows 10, Windows 11, macOS 10.13+, Linux",
+        "applicationCategory": "ProductivityApplication",
+        "applicationSubCategory": "WordProcessor, TextEditor",
+        "softwareVersion": "4.3.1",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        "description": "Offline-first desktop writing and manuscript management software for novelists, fiction writers, and worldbuilders.",
+        "image": "https://writein.pages.dev/og-image.webp",
+        "screenshot": "https://writein.pages.dev/projectpage.webp",
+        "downloadUrl": "https://github.com/carlodandan/writein/releases",
+        "installUrl": "https://apps.microsoft.com/detail/9NRKBTCCZWJ1",
+        "sameAs": [
+          "https://github.com/carlodandan/writein",
+          "https://apps.microsoft.com/detail/9NRKBTCCZWJ1"
+        ],
+        "author": {
+          "@type": "Organization",
+          "@id": "https://writein.pages.dev/#organization",
+          "name": "WriteIn",
+          "url": "https://writein.pages.dev/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://writein.pages.dev/#organization",
+          "name": "WriteIn",
+          "url": "https://writein.pages.dev/"
+        },
+        "featureList": [
+          "100% Offline Local SQLite Storage",
+          "Infinite Character Relationship Web",
+          "Multi-Act Manuscript Organization",
+          "Word Count Goals and Session Tracking",
+          "Direct MS Word (.docx) Manuscript Compilation",
+          "Story Bible and Worldbuilding Timeline",
+          "End-to-End Encrypted Device-to-Device Transfer"
         ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://writein.pages.dev/#website",
+        "name": "WriteIn",
+        "url": "https://writein.pages.dev/",
+        "description": "The private desktop studio for long-form fiction writers and novelists.",
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://writein.pages.dev/#organization",
+          "name": "WriteIn",
+          "url": "https://writein.pages.dev/"
+        }
       }
     </script>
   </head>

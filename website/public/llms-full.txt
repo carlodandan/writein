@@ -37,6 +37,7 @@ WriteIn is an open-source, local-first desktop application designed specifically
 
 ## 6. Official Resources
 - Website: https://writein.pages.dev/
+- Microsoft Store (Windows): https://apps.microsoft.com/detail/9NRKBTCCZWJ1
 - GitHub: https://github.com/carlodandan/writein
 - Releases: https://github.com/carlodandan/writein/releases
 - Documentation: https://github.com/carlodandan/writein/blob/main/docs/TUTORIAL.md
