@@ -15,12 +15,13 @@ WriteIn provides authors with an all-in-one local writing environment combining 
 - **Data Sovereignty**: Open `.writein` archive format for easy portability, automated database backups, and snapshot versioning.
 
 ## Target Platforms
-- **Windows**: Windows 10 & Windows 11 (64-bit x64 & ARM64)
-- **macOS**: Apple Silicon & Intel (macOS 10.13+)
-- **Linux**: x86_64 AppImage / deb (WebKitGTK 4.1)
+- **Windows**: Windows 10 & Windows 11 (64-bit x64 & ARM64) — available via Microsoft Store and direct `.exe`/`.msi` installers
+- **macOS (Alpha/Beta)**: Apple Silicon (`aarch64`) & Intel (`x64`) `.dmg` (macOS 10.13+)
+- **Linux (Alpha/Beta)**: x86_64 `.deb` & `.AppImage` (WebKitGTK 4.1)
 
 ## Links
 - [Website & Downloads](https://writein.pages.dev/)
+- [Microsoft Store (Windows)](https://apps.microsoft.com/detail/9NRKBTCCZWJ1)
 - [GitHub Repository](https://github.com/carlodandan/writein)
 - [GitHub Releases](https://github.com/carlodandan/writein/releases)
 - [Tutorial & Documentation](https://github.com/carlodandan/writein/blob/main/docs/TUTORIAL.md)

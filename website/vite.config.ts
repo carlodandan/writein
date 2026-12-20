@@ -29,11 +29,23 @@ export default defineConfig({
           allow: '/',
         },
         {
+          userAgent: 'ChatGPT-User',
+          allow: '/',
+        },
+        {
           userAgent: 'ClaudeBot',
           allow: '/',
         },
         {
+          userAgent: 'anthropic-ai',
+          allow: '/',
+        },
+        {
           userAgent: 'PerplexityBot',
+          allow: '/',
+        },
+        {
+          userAgent: 'Google-Extended',
           allow: '/',
         },
         {
@@ -42,6 +54,18 @@ export default defineConfig({
         },
         {
           userAgent: 'CCBot',
+          allow: '/',
+        },
+        {
+          userAgent: 'Bytespider',
+          allow: '/',
+        },
+        {
+          userAgent: 'FacebookBot',
+          allow: '/',
+        },
+        {
+          userAgent: 'Amazonbot',
           allow: '/',
         },
       ],
