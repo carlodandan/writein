@@ -39,7 +39,10 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
   const { isDark, setTheme } = useTheme();
 
   return (
-    <header className="h-11 border-b border-[var(--paper-border)] bg-[var(--paper-surface)] flex items-center justify-between px-4 select-none shrink-0 z-10 transition-colors">
+    <header
+      aria-label="Application header"
+      className="h-11 border-b border-[var(--paper-border)] bg-[var(--paper-surface)] flex items-center justify-between px-4 select-none shrink-0 z-10 transition-colors"
+    >
       {/* Left: Brand & Project Switcher */}
       <div className="flex items-center space-x-2.5 min-w-0">
         <div className="flex items-center space-x-2 shrink-0">
@@ -58,7 +61,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
             title="Switch or manage projects"
           >
             <span className="truncate max-w-[220px]">{currentProject.title}</span>
-            <ChevronDown className="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" />
+            <ChevronDown aria-hidden="true" className="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" />
           </button>
         ) : (
           <button
@@ -84,7 +87,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
               title={`Global Project Search (${isMac ? '⌘K' : 'Ctrl + K'})`}
             >
               <div className="flex items-center space-x-2">
-                <Search className="w-3.5 h-3.5 opacity-70" />
+                <Search aria-hidden="true" className="w-3.5 h-3.5 opacity-70" />
                 <span>Search project...</span>
               </div>
               <kbd className="px-1.5 py-0.5 text-[10px] font-mono bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded text-[var(--ink-muted)]">
@@ -136,8 +139,9 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
           }`}
           title="Distraction-Free Mode"
           aria-label="Toggle Distraction-Free Mode"
+          aria-pressed={isDistractionFree}
         >
-          <Maximize2 className="w-3.5 h-3.5" />
+          <Maximize2 aria-hidden="true" className="w-3.5 h-3.5" />
         </button>
 
         <button
@@ -146,7 +150,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
           title={`Switch to ${isDark ? 'Light' : 'Dark'} theme`}
           aria-label={`Switch to ${isDark ? 'Light' : 'Dark'} theme`}
         >
-          {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+          {isDark ? <Sun aria-hidden="true" className="w-3.5 h-3.5" /> : <Moon aria-hidden="true" className="w-3.5 h-3.5" />}
         </button>
 
         <button
@@ -155,14 +159,14 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
           title="Settings"
           aria-label="Settings"
         >
-          <Settings className="w-3.5 h-3.5" />
+          <Settings aria-hidden="true" className="w-3.5 h-3.5" />
         </button>
 
         <div
           className="ml-1.5 pl-2.5 border-l border-[var(--paper-border)] hidden md:flex items-center space-x-1.5 text-[11px] text-[var(--ink-muted)]"
           title="100% Local Offline Storage"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+          <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
           <span>Offline</span>
         </div>
       </div>

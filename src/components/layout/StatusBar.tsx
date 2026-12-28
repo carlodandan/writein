@@ -13,11 +13,18 @@ export const StatusBar: React.FC<StatusBarProps> = ({
   const { currentProject } = useProject();
 
   return (
-    <footer className="h-7 border-t border-[var(--paper-border)] bg-[var(--paper-surface)] flex items-center justify-between px-3.5 text-[11px] text-[var(--ink-muted)] select-none shrink-0 transition-colors">
+    <footer
+      aria-label="Application status bar"
+      className="h-7 border-t border-[var(--paper-border)] bg-[var(--paper-surface)] flex items-center justify-between px-3.5 text-[11px] text-[var(--ink-muted)] select-none shrink-0 transition-colors"
+    >
       {/* Left: Autosave & Storage Status */}
       <div className="flex items-center space-x-2.5">
-        <div className="flex items-center space-x-1.5 text-[var(--ink-secondary)]">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+        <div
+          role="status"
+          aria-live="polite"
+          className="flex items-center space-x-1.5 text-[var(--ink-secondary)]"
+        >
+          <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
           <span className="font-medium">Saved</span>
         </div>
 

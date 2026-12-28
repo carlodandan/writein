@@ -37,8 +37,10 @@ export const ManuscriptWorkspace: React.FC<ManuscriptWorkspaceProps> = ({
             onClick={() => setIsTreeVisible(false)}
             className="w-4 h-full hover:bg-[var(--paper-desk-hover)] flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors border-r border-[var(--paper-border)] z-10"
             title="Collapse Manuscript Tree"
+            aria-label="Collapse Manuscript Tree"
+            aria-expanded={true}
           >
-            <PanelLeftClose className="w-3 h-3" />
+            <PanelLeftClose aria-hidden="true" className="w-3 h-3" />
           </button>
         </div>
       ) : (
@@ -48,8 +50,10 @@ export const ManuscriptWorkspace: React.FC<ManuscriptWorkspaceProps> = ({
             onClick={() => setIsTreeVisible(true)}
             className="p-1.5 rounded-md hover:bg-[var(--paper-desk-hover)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors"
             title="Open Manuscript Tree"
+            aria-label="Open Manuscript Tree"
+            aria-expanded={false}
           >
-            <PanelLeftOpen className="w-4 h-4" />
+            <PanelLeftOpen aria-hidden="true" className="w-4 h-4" />
           </button>
         </div>
       )}

@@ -36,8 +36,10 @@ export const Inspector: React.FC<InspectorProps> = ({ isOpen, onToggle, onNaviga
           onClick={onToggle}
           className="p-1.5 rounded-md hover:bg-[var(--paper-desk-hover)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors"
           title="Open Inspector Panel"
+          aria-label="Open Inspector Panel"
+          aria-expanded={false}
         >
-          <PanelRightOpen className="w-4 h-4" />
+          <PanelRightOpen aria-hidden="true" className="w-4 h-4" />
         </button>
       </div>
     );
@@ -51,7 +53,10 @@ export const Inspector: React.FC<InspectorProps> = ({ isOpen, onToggle, onNaviga
     : null;
 
   return (
-    <aside className="w-68 border-l border-[var(--paper-border)] bg-[var(--paper-desk)] flex flex-col justify-between select-none shrink-0 transition-colors">
+    <aside
+      aria-label="Inspector panel"
+      className="w-68 border-l border-[var(--paper-border)] bg-[var(--paper-desk)] flex flex-col justify-between select-none shrink-0 transition-colors"
+    >
       {/* Header */}
       <div className="h-10 border-b border-[var(--paper-border)] px-4 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
         <span>Inspector</span>
@@ -60,8 +65,9 @@ export const Inspector: React.FC<InspectorProps> = ({ isOpen, onToggle, onNaviga
           className="p-1 rounded hover:bg-[var(--paper-desk-hover)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors"
           title="Collapse Inspector"
           aria-label="Collapse Inspector"
+          aria-expanded={true}
         >
-          <PanelRightClose className="w-3.5 h-3.5" />
+          <PanelRightClose aria-hidden="true" className="w-3.5 h-3.5" />
         </button>
       </div>
 
@@ -77,6 +83,7 @@ export const Inspector: React.FC<InspectorProps> = ({ isOpen, onToggle, onNaviga
               <select
                 value={activeNode.status}
                 onChange={(e) => updateNodeStatus(activeNode.id, e.target.value)}
+                aria-label="Section status"
                 className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-[var(--paper-desk)] text-[var(--ink-secondary)] border border-[var(--paper-border)] focus:outline-hidden cursor-pointer capitalize"
               >
                 <option value="draft">Draft</option>
@@ -121,10 +128,14 @@ export const Inspector: React.FC<InspectorProps> = ({ isOpen, onToggle, onNaviga
 
             {/* Synopsis Field */}
             <div className="space-y-1 pt-1">
-              <label className="block text-[11px] font-medium text-[var(--ink-secondary)]">
+              <label
+                htmlFor="inspector-scene-synopsis"
+                className="block text-[11px] font-medium text-[var(--ink-secondary)]"
+              >
                 Scene Synopsis / Goal
               </label>
               <textarea
+                id="inspector-scene-synopsis"
                 rows={3}
                 value={synopsisInput}
                 onChange={(e) => setSynopsisInput(e.target.value)}
@@ -165,7 +176,14 @@ export const Inspector: React.FC<InspectorProps> = ({ isOpen, onToggle, onNaviga
             </div>
 
             {/* Progress bar */}
-            <div className="w-full bg-[var(--paper-desk)] h-1.5 rounded-full overflow-hidden">
+            <div
+              role="progressbar"
+              aria-label="Novel word target progress"
+              aria-valuenow={Math.min(100, goal.percentage)}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              className="w-full bg-[var(--paper-desk)] h-1.5 rounded-full overflow-hidden"
+            >
               <div
                 className="bg-[var(--amber-accent)] h-full rounded-full transition-all duration-300"
                 style={{ width: `${Math.min(100, goal.percentage)}%` }}

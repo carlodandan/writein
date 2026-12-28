@@ -49,36 +49,67 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = ({
         : 'text-[var(--ink-secondary)] hover:bg-[var(--paper-desk-hover)] hover:text-[var(--ink-primary)]'
     }`;
 
-  const divider = <div className="w-[1px] h-4 bg-[var(--paper-border)] mx-1 self-center" />;
+  const divider = (
+    <div
+      role="separator"
+      aria-orientation="vertical"
+      className="w-[1px] h-4 bg-[var(--paper-border)] mx-1 self-center"
+    />
+  );
+
+  const isH1 = editor.isActive('heading', { level: 1 });
+  const isH2 = editor.isActive('heading', { level: 2 });
+  const isH3 = editor.isActive('heading', { level: 3 });
+  const isBold = editor.isActive('bold');
+  const isItalic = editor.isActive('italic');
+  const isUnderline = editor.isActive('underline');
+  const isStrike = editor.isActive('strike');
+  const isBlockquote = editor.isActive('blockquote');
+  const isBulletList = editor.isActive('bulletList');
+  const isOrderedList = editor.isActive('orderedList');
+  const isAlignLeft = editor.isActive({ textAlign: 'left' });
+  const isAlignCenter = editor.isActive({ textAlign: 'center' });
+  const isAlignRight = editor.isActive({ textAlign: 'right' });
+  const isAlignJustify = editor.isActive({ textAlign: 'justify' });
 
   return (
-    <div className="h-10 border-b border-[var(--paper-border)] bg-[var(--paper-surface)] flex items-center px-3 gap-0.5 select-none overflow-x-auto shrink-0 transition-colors">
+    <div
+      role="toolbar"
+      aria-label="Text formatting"
+      className="h-10 border-b border-[var(--paper-border)] bg-[var(--paper-surface)] flex items-center px-3 gap-0.5 select-none overflow-x-auto shrink-0 transition-colors"
+    >
       {/* Headings */}
       <button
         type="button"
         onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
-        className={btnClass(editor.isActive('heading', { level: 1 }))}
+        className={btnClass(isH1)}
         title="Chapter Title (H1)"
+        aria-label="Chapter Title (Heading 1)"
+        aria-pressed={isH1}
       >
-        <Heading1 className="w-4 h-4" />
+        <Heading1 aria-hidden="true" className="w-4 h-4" />
       </button>
 
       <button
         type="button"
         onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
-        className={btnClass(editor.isActive('heading', { level: 2 }))}
+        className={btnClass(isH2)}
         title="Section Title (H2)"
+        aria-label="Section Title (Heading 2)"
+        aria-pressed={isH2}
       >
-        <Heading2 className="w-4 h-4" />
+        <Heading2 aria-hidden="true" className="w-4 h-4" />
       </button>
 
       <button
         type="button"
         onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
-        className={btnClass(editor.isActive('heading', { level: 3 }))}
+        className={btnClass(isH3)}
         title="Subhead (H3)"
+        aria-label="Subhead (Heading 3)"
+        aria-pressed={isH3}
       >
-        <Heading3 className="w-4 h-4" />
+        <Heading3 aria-hidden="true" className="w-4 h-4" />
       </button>
 
       {divider}
@@ -87,37 +118,45 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = ({
       <button
         type="button"
         onClick={() => editor.chain().focus().toggleBold().run()}
-        className={btnClass(editor.isActive('bold'))}
+        className={btnClass(isBold)}
         title="Bold (Ctrl+B)"
+        aria-label="Bold"
+        aria-pressed={isBold}
       >
-        <Bold className="w-4 h-4" />
+        <Bold aria-hidden="true" className="w-4 h-4" />
       </button>
 
       <button
         type="button"
         onClick={() => editor.chain().focus().toggleItalic().run()}
-        className={btnClass(editor.isActive('italic'))}
+        className={btnClass(isItalic)}
         title="Italic (Ctrl+I)"
+        aria-label="Italic"
+        aria-pressed={isItalic}
       >
-        <Italic className="w-4 h-4" />
+        <Italic aria-hidden="true" className="w-4 h-4" />
       </button>
 
       <button
         type="button"
         onClick={() => editor.chain().focus().toggleUnderline().run()}
-        className={btnClass(editor.isActive('underline'))}
+        className={btnClass(isUnderline)}
         title="Underline (Ctrl+U)"
+        aria-label="Underline"
+        aria-pressed={isUnderline}
       >
-        <UnderlineIcon className="w-4 h-4" />
+        <UnderlineIcon aria-hidden="true" className="w-4 h-4" />
       </button>
 
       <button
         type="button"
         onClick={() => editor.chain().focus().toggleStrike().run()}
-        className={btnClass(editor.isActive('strike'))}
+        className={btnClass(isStrike)}
         title="Strikethrough"
+        aria-label="Strikethrough"
+        aria-pressed={isStrike}
       >
-        <Strikethrough className="w-4 h-4" />
+        <Strikethrough aria-hidden="true" className="w-4 h-4" />
       </button>
 
       {divider}
@@ -126,28 +165,34 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = ({
       <button
         type="button"
         onClick={() => editor.chain().focus().toggleBlockquote().run()}
-        className={btnClass(editor.isActive('blockquote'))}
+        className={btnClass(isBlockquote)}
         title="Blockquote (> space)"
+        aria-label="Blockquote"
+        aria-pressed={isBlockquote}
       >
-        <Quote className="w-4 h-4" />
+        <Quote aria-hidden="true" className="w-4 h-4" />
       </button>
 
       <button
         type="button"
         onClick={() => editor.chain().focus().toggleBulletList().run()}
-        className={btnClass(editor.isActive('bulletList'))}
+        className={btnClass(isBulletList)}
         title="Bullet List (- space)"
+        aria-label="Bullet List"
+        aria-pressed={isBulletList}
       >
-        <List className="w-4 h-4" />
+        <List aria-hidden="true" className="w-4 h-4" />
       </button>
 
       <button
         type="button"
         onClick={() => editor.chain().focus().toggleOrderedList().run()}
-        className={btnClass(editor.isActive('orderedList'))}
+        className={btnClass(isOrderedList)}
         title="Numbered List (1. space)"
+        aria-label="Numbered List"
+        aria-pressed={isOrderedList}
       >
-        <ListOrdered className="w-4 h-4" />
+        <ListOrdered aria-hidden="true" className="w-4 h-4" />
       </button>
 
       <button
@@ -155,8 +200,9 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = ({
         onClick={() => editor.chain().focus().setHorizontalRule().run()}
         className={btnClass(false)}
         title="Scene Break / Horizontal Rule (---)"
+        aria-label="Insert Scene Break"
       >
-        <Minus className="w-4 h-4" />
+        <Minus aria-hidden="true" className="w-4 h-4" />
       </button>
 
       {divider}
@@ -165,37 +211,45 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = ({
       <button
         type="button"
         onClick={() => editor.chain().focus().setTextAlign('left').run()}
-        className={btnClass(editor.isActive({ textAlign: 'left' }))}
+        className={btnClass(isAlignLeft)}
         title="Align Left"
+        aria-label="Align Left"
+        aria-pressed={isAlignLeft}
       >
-        <AlignLeft className="w-4 h-4" />
+        <AlignLeft aria-hidden="true" className="w-4 h-4" />
       </button>
 
       <button
         type="button"
         onClick={() => editor.chain().focus().setTextAlign('center').run()}
-        className={btnClass(editor.isActive({ textAlign: 'center' }))}
+        className={btnClass(isAlignCenter)}
         title="Align Center"
+        aria-label="Align Center"
+        aria-pressed={isAlignCenter}
       >
-        <AlignCenter className="w-4 h-4" />
+        <AlignCenter aria-hidden="true" className="w-4 h-4" />
       </button>
 
       <button
         type="button"
         onClick={() => editor.chain().focus().setTextAlign('right').run()}
-        className={btnClass(editor.isActive({ textAlign: 'right' }))}
+        className={btnClass(isAlignRight)}
         title="Align Right"
+        aria-label="Align Right"
+        aria-pressed={isAlignRight}
       >
-        <AlignRight className="w-4 h-4" />
+        <AlignRight aria-hidden="true" className="w-4 h-4" />
       </button>
 
       <button
         type="button"
         onClick={() => editor.chain().focus().setTextAlign('justify').run()}
-        className={btnClass(editor.isActive({ textAlign: 'justify' }))}
+        className={btnClass(isAlignJustify)}
         title="Justify"
+        aria-label="Justify"
+        aria-pressed={isAlignJustify}
       >
-        <AlignJustify className="w-4 h-4" />
+        <AlignJustify aria-hidden="true" className="w-4 h-4" />
       </button>
 
       {divider}
@@ -207,8 +261,9 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = ({
         disabled={!editor.can().undo()}
         className={btnClass(false, !editor.can().undo())}
         title="Undo (Ctrl+Z)"
+        aria-label="Undo"
       >
-        <Undo className="w-4 h-4" />
+        <Undo aria-hidden="true" className="w-4 h-4" />
       </button>
 
       <button
@@ -217,8 +272,9 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = ({
         disabled={!editor.can().redo()}
         className={btnClass(false, !editor.can().redo())}
         title="Redo (Ctrl+Y)"
+        aria-label="Redo"
       >
-        <Redo className="w-4 h-4" />
+        <Redo aria-hidden="true" className="w-4 h-4" />
       </button>
 
       {/* Find, History & Preferences */}
@@ -229,8 +285,9 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = ({
             onClick={onToggleHistory}
             className={btnClass(false)}
             title="Version History & Snapshots"
+            aria-label="Version History and Snapshots"
           >
-            <History className="w-4 h-4" />
+            <History aria-hidden="true" className="w-4 h-4" />
           </button>
         )}
 
@@ -240,8 +297,9 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = ({
             onClick={onTogglePreferences}
             className={btnClass(false)}
             title="Editor Preferences (Fonts, Spacing)"
+            aria-label="Editor Preferences"
           >
-            <SlidersHorizontal className="w-4 h-4" />
+            <SlidersHorizontal aria-hidden="true" className="w-4 h-4" />
           </button>
         )}
 
@@ -252,8 +310,10 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = ({
           onClick={onToggleFind}
           className={btnClass(isFindOpen)}
           title="Find within document (Ctrl+F)"
+          aria-label="Find and Replace"
+          aria-pressed={isFindOpen}
         >
-          <Search className="w-4 h-4" />
+          <Search aria-hidden="true" className="w-4 h-4" />
         </button>
       </div>
     </div>

@@ -122,7 +122,14 @@ export const ProjectHomeView: React.FC<ProjectHomeViewProps> = ({
             </span>
           </div>
 
-          <div className="w-full bg-[var(--paper-desk)] h-1.5 rounded-full overflow-hidden">
+          <div
+            role="progressbar"
+            aria-label="Manuscript word goal progress"
+            aria-valuenow={Math.min(100, goal.percentage)}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            className="w-full bg-[var(--paper-desk)] h-1.5 rounded-full overflow-hidden"
+          >
             <div
               className="bg-[var(--amber-accent)] h-full rounded-full transition-all duration-500"
               style={{ width: `${Math.min(100, goal.percentage)}%` }}
