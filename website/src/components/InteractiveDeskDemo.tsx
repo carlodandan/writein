@@ -265,10 +265,10 @@ function getRoleStyle(role: DemoCharacter['role']) {
   switch (role) {
     case 'protagonist':
       return {
-        nodeBg: '#FFFBEB',
-        border: '#C26100',
-        nodeText: '#92400E',
-        badgeClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/30',
+        nodeBg: '#EAF0F6',
+        border: '#233D59',
+        nodeText: '#1A2F45',
+        badgeClass: 'bg-[var(--amber-soft)] text-[var(--amber-accent)] border-[var(--amber-soft-border)]',
       };
     case 'antagonist':
       return {

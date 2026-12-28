@@ -412,7 +412,7 @@ const defaultMockStore: {
     },
   ],
   tags: [
-    { id: 'tag-1', project_id: 'demo-novel-1', name: 'clue', color: '#D97706', usage_count: 2 },
+    { id: 'tag-1', project_id: 'demo-novel-1', name: 'clue', color: '#233D59', usage_count: 2 },
     { id: 'tag-2', project_id: 'demo-novel-1', name: 'noir', color: '#4B5563', usage_count: 1 },
     { id: 'tag-3', project_id: 'demo-novel-1', name: 'dialogue', color: '#2563EB', usage_count: 1 },
   ],
@@ -1240,7 +1240,7 @@ export async function invokeCommand<T>(cmd: string, args?: Record<string, unknow
           id: secureRandomId('tag-'),
           project_id: input.project_id,
           name: cleanName,
-          color: input.color || '#D97706',
+          color: input.color || '#233D59',
           usage_count: 0,
         };
         mockStore.tags.push(tag);
@@ -1269,7 +1269,7 @@ export async function invokeCommand<T>(cmd: string, args?: Record<string, unknow
           id: secureRandomId('tag-'),
           project_id: projId,
           name: tagName,
-          color: '#D97706',
+          color: '#233D59',
           usage_count: 0,
         };
         mockStore.tags.push(tag);
@@ -1335,7 +1335,7 @@ export async function invokeCommand<T>(cmd: string, args?: Record<string, unknow
             id: secureRandomId('tag-'),
             project_id: input.project_id,
             name: clean,
-            color: '#D97706',
+            color: '#233D59',
             usage_count: 0,
           };
           mockStore.tags.push(tag);

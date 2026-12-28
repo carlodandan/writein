@@ -91,8 +91,8 @@ export function getRoleColor(role: CharacterRole | string): {
         badgeBg: 'var(--amber-soft)',
         badgeText: 'var(--amber-accent)',
         border: 'var(--amber-accent)',
-        nodeBg: '#FFFBEB',
-        nodeText: '#92400E',
+        nodeBg: '#EAF0F6',
+        nodeText: '#1A2F45',
       };
     case 'antagonist':
       return {
