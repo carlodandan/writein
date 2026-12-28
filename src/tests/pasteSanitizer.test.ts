@@ -1,5 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { sanitizePastedHTML, convertHtmlToPlainParagraphs } from '../utils/pasteSanitizer';
+import {
+  sanitizePastedHTML,
+  convertHtmlToPlainParagraphs,
+  plainTextToHtml,
+} from '../utils/pasteSanitizer';
 
 describe('pasteSanitizer', () => {
   describe('match-style behavior', () => {
@@ -141,6 +145,23 @@ describe('pasteSanitizer', () => {
       expect(result).toContain('&amp;');
       expect(result).toContain('&gt;');
     });
+
+    it('does not duplicate text inside nested block elements like blockquote or list items', () => {
+      const input = `
+        <blockquote><p>Quoted sentence.</p></blockquote>
+        <ul><li><p>First bullet</p></li><li><p>Second bullet</p></li></ul>
+      `;
+      const result = convertHtmlToPlainParagraphs(input);
+
+      expect(result).toBe(
+        '<p>Quoted sentence.</p><p>First bullet</p><p>Second bullet</p>'
+      );
+    });
+
+    it('converts CRLF/LF plain text into clean escaped paragraphs via plainTextToHtml', () => {
+      const result = plainTextToHtml('Line 1\r\n\r\nLine 2 & <tag>\nLine 3');
+      expect(result).toBe('<p>Line 1</p><p>Line 2 &amp; &lt;tag&gt;</p><p>Line 3</p>');
+    });
   });
 
   describe('keep-format behavior', () => {
@@ -161,6 +182,19 @@ describe('pasteSanitizer', () => {
       expect(result).not.toContain('javascript:');
       expect(result).toContain('Safe text');
       expect(result).toContain('style="color: red;"');
+    });
+
+    it('unwraps Google Docs normal-weight <b> and preserves styled bold/italic spans in keep-format mode', () => {
+      const googleDocsHtml = `
+        <b style="font-weight:normal;">
+          <p><span style="font-weight:400;">Plain </span><span style="font-weight:700;">Bold</span> <span style="font-style:italic;">Italic</span></p>
+        </b>
+      `;
+      const result = sanitizePastedHTML(googleDocsHtml, 'keep-format');
+
+      expect(result).not.toContain('<b style="font-weight:normal;">');
+      expect(result).toContain('<strong>Bold</strong>');
+      expect(result).toContain('<em>Italic</em>');
     });
   });
 

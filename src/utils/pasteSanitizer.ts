@@ -47,6 +47,21 @@ function wrapInner(el: Element, wrapper: HTMLElement) {
 }
 
 /**
+ * Converts a plain-text string into clean escaped HTML paragraphs.
+ */
+export function plainTextToHtml(text: string): string {
+  if (!text || typeof text !== 'string') return '';
+  const normalized = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  const lines = normalized
+    .split('\n')
+    .map((line) => line.trimEnd())
+    .filter((line) => line.trim().length > 0);
+
+  if (lines.length === 0) return '';
+  return lines.map((line) => `<p>${escapeHtml(line)}</p>`).join('');
+}
+
+/**
  * Converts HTML into clean plain-text paragraph tags (<p>text</p>).
  */
 export function convertHtmlToPlainParagraphs(html: string): string {
@@ -66,8 +81,8 @@ export function convertHtmlToPlainParagraphs(html: string): string {
 
   if (blocks.length > 0) {
     blocks.forEach((el) => {
-      // Don't treat container divs that have nested block elements as separate paragraphs
-      if (el.tagName.toLowerCase() === 'div' && el.querySelector(blockSelector)) {
+      // Skip wrapper blocks (div, blockquote, li, tr) that contain nested block elements to avoid duplication
+      if (el.querySelector(blockSelector)) {
         return;
       }
       const text = el.textContent?.trim();
@@ -80,10 +95,7 @@ export function convertHtmlToPlainParagraphs(html: string): string {
   // Fallback if no block elements were identified
   if (paragraphs.length === 0) {
     const rawText = doc.body.textContent || '';
-    const lines = rawText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-    for (const line of lines) {
-      paragraphs.push(`<p>${escapeHtml(line)}</p>`);
-    }
+    return plainTextToHtml(rawText);
   }
 
   return paragraphs.join('');
@@ -233,7 +245,45 @@ export function sanitizeKeepFormatHTML(doc: Document): string {
   );
   dangerous.forEach((el) => el.remove());
 
-  // 2. Strip all inline event handlers (on*) and javascript:/vbscript:/data: URIs
+  // 2. Unwrap Google Docs normal-weight outer <b> wrapper so entire paste does not become bold
+  const boldTags = Array.from(doc.querySelectorAll('b, strong'));
+  boldTags.forEach((el) => {
+    const htmlEl = el as HTMLElement;
+    const fw = htmlEl.style?.fontWeight;
+    if (fw === 'normal' || fw === '400') {
+      unwrap(el);
+    }
+  });
+
+  // 3. Preserve CSS-driven bold/italic/underline/strike from Word & Google Docs as semantic tags TipTap understands
+  const styledSpans = Array.from(doc.querySelectorAll('span, font')).filter(
+    (el) => el instanceof HTMLElement && el.getAttribute('style')
+  ) as HTMLElement[];
+
+  for (let i = styledSpans.length - 1; i >= 0; i--) {
+    const el = styledSpans[i];
+    const fw = el.style.fontWeight;
+    const isBold = fw === 'bold' || fw === 'bolder' || parseInt(fw, 10) >= 600;
+    const isItalic = el.style.fontStyle === 'italic' || el.style.fontStyle === 'oblique';
+    const textDec = el.style.textDecoration || '';
+    const isStrike = textDec.includes('line-through');
+    const isUnderline = textDec.includes('underline');
+
+    if (isBold && !hasAncestor(el, ['strong', 'b'])) {
+      wrapInner(el, doc.createElement('strong'));
+    }
+    if (isItalic && !hasAncestor(el, ['em', 'i'])) {
+      wrapInner(el, doc.createElement('em'));
+    }
+    if (isStrike && !hasAncestor(el, ['s', 'strike', 'del'])) {
+      wrapInner(el, doc.createElement('s'));
+    }
+    if (isUnderline && !hasAncestor(el, ['u'])) {
+      wrapInner(el, doc.createElement('u'));
+    }
+  }
+
+  // 4. Strip all inline event handlers (on*) and javascript:/vbscript:/data: URIs
   const allElements = doc.querySelectorAll('*');
   allElements.forEach((el) => {
     const attrs = Array.from(el.attributes);

@@ -15,7 +15,11 @@ import { useWritingSession } from '../../hooks/useWritingSession';
 import { useReadAloud } from '../../hooks/useReadAloud';
 import { versionService } from '../../services/versionService';
 import { countWordsAndCharacters } from '../../utils/wordCount';
-import { sanitizePastedHTML } from '../../utils/pasteSanitizer';
+import {
+  sanitizePastedHTML,
+  convertHtmlToPlainParagraphs,
+  plainTextToHtml,
+} from '../../utils/pasteSanitizer';
 import { PenTool } from 'lucide-react';
 
 interface EditorProps {
@@ -48,6 +52,7 @@ export const Editor: React.FC<EditorProps> = ({ isDistractionFree = false }) => 
     containerMaxWidth,
     fontFamilyClass,
     lineHeightClass,
+    paragraphSpacingClass,
     dyslexiaClass,
   } = useEditorPreferences();
 
@@ -124,7 +129,46 @@ export const Editor: React.FC<EditorProps> = ({ isDistractionFree = false }) => 
     editorProps: {
       attributes: {
         class:
-          'font-serif-novel prose dark:prose-invert max-w-none focus:outline-hidden text-base leading-relaxed text-[var(--ink-primary)] flex-1 min-h-[500px]',
+          'max-w-none focus:outline-hidden text-[var(--ink-primary)] flex-1 min-h-[500px]',
+      },
+      handlePaste(view, event) {
+        const clipboardData = event.clipboardData;
+        if (!clipboardData) return false;
+
+        const forcePlainText = isShiftPasteRef.current;
+        if (forcePlainText) {
+          isShiftPasteRef.current = false;
+        }
+
+        const behavior = forcePlainText
+          ? 'plain-text'
+          : preferencesRef.current.pasteBehavior || 'match-style';
+
+        if (behavior === 'plain-text') {
+          const plain = clipboardData.getData('text/plain');
+          const html = clipboardData.getData('text/html');
+
+          if (plain) {
+            event.preventDefault();
+            if (!/[\r\n]/.test(plain)) {
+              // Single-line paste inserts inline without breaking current paragraph
+              view.dispatch(view.state.tr.insertText(plain));
+            } else if (editorRef.current) {
+              editorRef.current.commands.insertContent(plainTextToHtml(plain));
+            } else {
+              view.dispatch(view.state.tr.insertText(plain));
+            }
+            return true;
+          }
+
+          if (html && editorRef.current) {
+            event.preventDefault();
+            editorRef.current.commands.insertContent(convertHtmlToPlainParagraphs(html));
+            return true;
+          }
+        }
+
+        return false;
       },
       transformPastedHTML(html) {
         if (isShiftPasteRef.current) {
@@ -242,8 +286,8 @@ export const Editor: React.FC<EditorProps> = ({ isDistractionFree = false }) => 
       }
     };
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('keydown', handleKeyDown, { capture: true });
+    return () => window.removeEventListener('keydown', handleKeyDown, { capture: true });
   }, [performSave, activeDocument, activeNode, liveWordCount]);
 
   if (!activeNode) {
@@ -292,7 +336,7 @@ export const Editor: React.FC<EditorProps> = ({ isDistractionFree = false }) => 
       {/* Writing Surface */}
       <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-8 sm:py-10">
         <div
-          className={`mx-auto w-full bg-[var(--paper-surface)] border border-[var(--paper-border)] shadow-xs rounded-xl transition-all duration-200 min-h-full h-fit flex flex-col ${containerMaxWidth} ${fontFamilyClass} ${lineHeightClass} ${dyslexiaClass} ${
+          className={`mx-auto w-full bg-[var(--paper-surface)] border border-[var(--paper-border)] shadow-xs rounded-xl transition-all duration-200 min-h-full h-fit flex flex-col ${containerMaxWidth} ${fontFamilyClass} ${lineHeightClass} ${paragraphSpacingClass} ${dyslexiaClass} ${
             isDistractionFree
               ? 'p-12 sm:p-16 md:p-20 mb-8 sm:mb-12'
               : 'p-8 sm:p-12 md:p-14 mb-8 sm:mb-12'

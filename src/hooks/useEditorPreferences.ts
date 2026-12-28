@@ -116,7 +116,9 @@ export function useEditorPreferences() {
   };
 
   const getParagraphSpacingClass = () => {
-    return preferences.paragraphSpacing === 'wide' ? 'space-y-6' : 'space-y-4';
+    return preferences.paragraphSpacing === 'wide'
+      ? 'editor-spacing-wide'
+      : 'editor-spacing-normal';
   };
 
   return {
