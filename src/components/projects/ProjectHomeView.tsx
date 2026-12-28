@@ -1,12 +1,5 @@
-import {
-  BookOpen,
-  Users,
-  StickyNote,
-  PenTool,
-  Target,
-  ArrowRight,
-  Bookmark,
-} from 'lucide-react';
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
 import { useProject } from '../../context/ProjectContext';
 import { calculateGoalProgress } from '../../utils/writingGoals';
 
@@ -24,10 +17,9 @@ export const ProjectHomeView: React.FC<ProjectHomeViewProps> = ({
   if (isLoading && !currentProject) {
     return (
       <div className="flex-1 flex items-center justify-center p-8">
-        <div className="text-center space-y-2 text-[var(--ink-muted)]">
-          <BookOpen className="w-8 h-8 animate-pulse mx-auto text-[var(--amber-accent)]" />
-          <p className="text-sm">Preparing your writing desk...</p>
-        </div>
+        <p className="text-xs font-mono text-[var(--ink-muted)]">
+          Preparing your writing desk...
+        </p>
       </div>
     );
   }
@@ -35,21 +27,20 @@ export const ProjectHomeView: React.FC<ProjectHomeViewProps> = ({
   if (!currentProject) {
     return (
       <div className="flex-1 flex items-center justify-center p-8">
-        <div className="max-w-md w-full text-center space-y-4 bg-[var(--paper-surface)] p-8 rounded-2xl border border-[var(--paper-border)] shadow-xs">
-          <BookOpen className="w-12 h-12 mx-auto text-[var(--amber-accent)] opacity-80" />
-          <div>
+        <div className="max-w-sm w-full text-center space-y-5 bg-[var(--paper-surface)] p-8 rounded-lg border border-[var(--paper-border)]">
+          <div className="space-y-1.5">
             <h2 className="font-serif-novel text-xl font-semibold text-[var(--ink-primary)]">
               Welcome to WriteIn
             </h2>
-            <p className="text-xs text-[var(--ink-muted)] mt-1">
+            <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
               Your offline personal novel desk and story database.
             </p>
           </div>
           <button
             onClick={onOpenNewProject}
-            className="w-full py-2.5 px-4 rounded-xl text-sm font-medium bg-[var(--amber-accent)] hover:bg-[var(--amber-accent-hover)] text-white shadow-xs transition-colors flex items-center justify-center space-x-2"
+            className="w-full py-2 px-4 rounded-md text-xs font-medium bg-[var(--amber-accent)] hover:bg-[var(--amber-accent-hover)] text-white transition-colors"
           >
-            <span>Create Your First Novel</span>
+            Create Your First Novel
           </button>
         </div>
       </div>
@@ -62,20 +53,24 @@ export const ProjectHomeView: React.FC<ProjectHomeViewProps> = ({
   );
 
   return (
-    <div className="p-8 max-w-5xl mx-auto w-full space-y-8 animate-in fade-in duration-200">
-      {/* Novel Header / Desk Welcome */}
-      <section className="bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-2xl p-6 shadow-xs relative overflow-hidden transition-colors">
+    <div className="p-8 max-w-5xl mx-auto w-full space-y-6">
+      {/* Novel Header / Desk Overview */}
+      <section className="bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-lg p-6 transition-colors">
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <div className="flex items-center space-x-2.5 text-xs font-mono text-[var(--ink-muted)]">
-              <span className="px-2.5 py-0.5 rounded-full bg-[var(--paper-desk)] border border-[var(--paper-border)] text-[var(--ink-secondary)]">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-mono text-[var(--ink-muted)]">
+              <span className="uppercase tracking-wider text-[var(--ink-secondary)]">
                 {currentProject.genre || 'Novel'}
               </span>
-              <span className="capitalize px-2 py-0.5 rounded bg-[var(--amber-soft)] border border-[var(--amber-soft-border)] text-[var(--amber-accent)] font-medium">
+              <span>·</span>
+              <span className="capitalize text-[var(--amber-accent)] font-medium">
                 {currentProject.status}
               </span>
               {currentProject.author && (
-                <span>By {currentProject.author}</span>
+                <>
+                  <span>·</span>
+                  <span>By {currentProject.author}</span>
+                </>
               )}
             </div>
 
@@ -96,151 +91,140 @@ export const ProjectHomeView: React.FC<ProjectHomeViewProps> = ({
             )}
           </div>
 
-          <div className="shrink-0 flex flex-col sm:flex-row md:flex-col gap-2">
+          <div className="shrink-0 flex flex-row md:flex-col gap-2">
             <button
               onClick={() => onNavigateTab('manuscript')}
-              className="px-5 py-2.5 rounded-xl text-sm font-medium bg-[var(--amber-accent)] hover:bg-[var(--amber-accent-hover)] text-white shadow-xs transition-colors flex items-center justify-center space-x-2"
+              className="px-4 py-2 rounded-md text-xs font-medium bg-[var(--amber-accent)] hover:bg-[var(--amber-accent-hover)] text-white transition-colors"
             >
-              <PenTool className="w-4 h-4" />
-              <span>Open Manuscript</span>
+              Open Manuscript
             </button>
             <button
               onClick={() => onNavigateTab('characters')}
-              className="px-4 py-2 rounded-xl text-xs font-medium border border-[var(--paper-border)] bg-[var(--paper-desk)] hover:bg-[var(--paper-desk-hover)] text-[var(--ink-primary)] transition-colors flex items-center justify-center space-x-1.5"
+              className="px-4 py-2 rounded-md text-xs font-medium border border-[var(--paper-border)] bg-[var(--paper-bg)] hover:bg-[var(--paper-desk)] text-[var(--ink-primary)] transition-colors"
             >
-              <Users className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
-              <span>Characters Bible</span>
+              Story Bible
             </button>
           </div>
         </div>
 
-        {/* Goal Progress Banner */}
-        <div className="mt-6 pt-6 border-t border-[var(--paper-border-subtle)] space-y-2">
-          <div className="flex items-center justify-between text-xs font-mono">
-            <div className="flex items-center space-x-2">
-              <Target className="w-4 h-4 text-[var(--amber-accent)]" />
-              <span className="font-semibold text-[var(--ink-primary)]">
-                Manuscript Progress: {goal.current.toLocaleString()} / {goal.target.toLocaleString()} words
-              </span>
-            </div>
-            <span className="font-bold text-[var(--amber-accent)]">
+        {/* Goal Progress */}
+        <div className="mt-6 pt-5 border-t border-[var(--paper-border-subtle)] space-y-2">
+          <div className="flex items-center justify-between text-xs font-mono tabular-nums">
+            <span className="text-[var(--ink-secondary)]">
+              Manuscript Progress —{' '}
+              <strong className="text-[var(--ink-primary)]">
+                {goal.current.toLocaleString()}
+              </strong>{' '}
+              / {goal.target.toLocaleString()} words
+            </span>
+            <span className="font-semibold text-[var(--ink-primary)]">
               {goal.percentage}%
             </span>
           </div>
 
-          <div className="w-full bg-[var(--paper-desk)] h-2.5 rounded-full overflow-hidden border border-[var(--paper-border-subtle)]">
+          <div className="w-full bg-[var(--paper-desk)] h-1.5 rounded-full overflow-hidden">
             <div
               className="bg-[var(--amber-accent)] h-full rounded-full transition-all duration-500"
               style={{ width: `${Math.min(100, goal.percentage)}%` }}
             />
           </div>
 
-          <div className="flex justify-between text-[11px] text-[var(--ink-muted)] font-mono">
-            <span>{goal.remaining.toLocaleString()} words remaining to target</span>
-            <span>Target: {goal.target.toLocaleString()} words</span>
+          <div className="flex justify-between text-[11px] text-[var(--ink-muted)] font-mono tabular-nums">
+            <span>{goal.remaining.toLocaleString()} words remaining</span>
+            <span>Target {goal.target.toLocaleString()}</span>
           </div>
         </div>
       </section>
 
-      {/* Story Sections Grid */}
+      {/* Story Sections Grid — Clean Typographic Cards */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {/* Manuscript Card */}
-        <div
+        <button
+          type="button"
           onClick={() => onNavigateTab('manuscript')}
-          className="bg-[var(--paper-surface)] border border-[var(--paper-border)] hover:border-[var(--amber-accent)]/50 p-5 rounded-xl shadow-xs transition-all cursor-pointer group flex flex-col justify-between space-y-3"
+          className="text-left bg-[var(--paper-surface)] border border-[var(--paper-border)] hover:border-[var(--ink-muted)] p-5 rounded-lg transition-colors group flex flex-col justify-between space-y-4"
         >
-          <div className="flex items-center justify-between">
-            <div className="p-2 rounded-lg bg-[var(--amber-soft)] text-[var(--amber-accent)]">
-              <BookOpen className="w-5 h-5" />
+          <div className="space-y-1.5">
+            <div className="flex items-baseline justify-between gap-2">
+              <h3 className="font-serif-novel text-base font-semibold text-[var(--ink-primary)] group-hover:text-[var(--amber-accent)] transition-colors">
+                Manuscript
+              </h3>
+              <span className="text-[11px] font-mono tabular-nums text-[var(--ink-muted)]">
+                {summary?.chapter_count || 0} chapters
+              </span>
             </div>
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[var(--paper-desk)] text-[var(--ink-secondary)]">
-              {summary?.chapter_count || 0} Chapters
-            </span>
-          </div>
-          <div>
-            <h3 className="font-serif-novel text-base font-semibold text-[var(--ink-primary)] group-hover:text-[var(--amber-accent)] transition-colors">
-              Manuscript
-            </h3>
-            <p className="text-xs text-[var(--ink-muted)] mt-1">
+            <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
               {summary?.last_edited_chapter_title
                 ? `Last edit: ${summary.last_edited_chapter_title}`
                 : 'Write and organize parts, chapters, and scenes.'}
             </p>
           </div>
-          <div className="flex items-center text-xs text-[var(--amber-accent)] font-medium pt-1">
+          <div className="flex items-center text-xs text-[var(--ink-secondary)] group-hover:text-[var(--amber-accent)] font-medium transition-colors">
             <span>Continue writing</span>
-            <ArrowRight className="w-3.5 h-3.5 ml-1 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-3.5 h-3.5 ml-1.5 transition-transform group-hover:translate-x-0.5" />
           </div>
-        </div>
+        </button>
 
-        {/* Story Bible Card */}
-        <div
+        <button
+          type="button"
           onClick={() => onNavigateTab('characters')}
-          className="bg-[var(--paper-surface)] border border-[var(--paper-border)] hover:border-[var(--amber-accent)]/50 p-5 rounded-xl shadow-xs transition-all cursor-pointer group flex flex-col justify-between space-y-3"
+          className="text-left bg-[var(--paper-surface)] border border-[var(--paper-border)] hover:border-[var(--ink-muted)] p-5 rounded-lg transition-colors group flex flex-col justify-between space-y-4"
         >
-          <div className="flex items-center justify-between">
-            <div className="p-2 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400">
-              <Users className="w-5 h-5" />
+          <div className="space-y-1.5">
+            <div className="flex items-baseline justify-between gap-2">
+              <h3 className="font-serif-novel text-base font-semibold text-[var(--ink-primary)] group-hover:text-[var(--amber-accent)] transition-colors">
+                Story Bible
+              </h3>
+              <span className="text-[11px] font-mono tabular-nums text-[var(--ink-muted)]">
+                {summary?.character_count || 0} characters
+              </span>
             </div>
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[var(--paper-desk)] text-[var(--ink-secondary)]">
-              {summary?.character_count || 0} Characters
-            </span>
-          </div>
-          <div>
-            <h3 className="font-serif-novel text-base font-semibold text-[var(--ink-primary)] group-hover:text-[var(--amber-accent)] transition-colors">
-              Story Bible
-            </h3>
-            <p className="text-xs text-[var(--ink-muted)] mt-1">
+            <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
               Characters, relationships map, locations, and world lore.
             </p>
           </div>
-          <div className="flex items-center text-xs text-blue-600 dark:text-blue-400 font-medium pt-1">
-            <span>Explore Bible</span>
-            <ArrowRight className="w-3.5 h-3.5 ml-1 group-hover:translate-x-1 transition-transform" />
+          <div className="flex items-center text-xs text-[var(--ink-secondary)] group-hover:text-[var(--amber-accent)] font-medium transition-colors">
+            <span>Explore bible</span>
+            <ArrowRight className="w-3.5 h-3.5 ml-1.5 transition-transform group-hover:translate-x-0.5" />
           </div>
-        </div>
+        </button>
 
-        {/* Timeline & Notes Card */}
-        <div
+        <button
+          type="button"
           onClick={() => onNavigateTab('notes')}
-          className="bg-[var(--paper-surface)] border border-[var(--paper-border)] hover:border-[var(--amber-accent)]/50 p-5 rounded-xl shadow-xs transition-all cursor-pointer group flex flex-col justify-between space-y-3"
+          className="text-left bg-[var(--paper-surface)] border border-[var(--paper-border)] hover:border-[var(--ink-muted)] p-5 rounded-lg transition-colors group flex flex-col justify-between space-y-4"
         >
-          <div className="flex items-center justify-between">
-            <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400">
-              <StickyNote className="w-5 h-5" />
+          <div className="space-y-1.5">
+            <div className="flex items-baseline justify-between gap-2">
+              <h3 className="font-serif-novel text-base font-semibold text-[var(--ink-primary)] group-hover:text-[var(--amber-accent)] transition-colors">
+                Notes &amp; Timeline
+              </h3>
+              <span className="text-[11px] font-mono tabular-nums text-[var(--ink-muted)]">
+                {summary?.note_count || 0} notes
+              </span>
             </div>
-            <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[var(--paper-desk)] text-[var(--ink-secondary)]">
-              {summary?.note_count || 0} Notes
-            </span>
-          </div>
-          <div>
-            <h3 className="font-serif-novel text-base font-semibold text-[var(--ink-primary)] group-hover:text-[var(--amber-accent)] transition-colors">
-              Notes & Timeline
-            </h3>
-            <p className="text-xs text-[var(--ink-muted)] mt-1">
+            <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
               Story timeline chronology, plot ideas, and reference files.
             </p>
           </div>
-          <div className="flex items-center text-xs text-emerald-600 dark:text-emerald-400 font-medium pt-1">
+          <div className="flex items-center text-xs text-[var(--ink-secondary)] group-hover:text-[var(--amber-accent)] font-medium transition-colors">
             <span>Open notes</span>
-            <ArrowRight className="w-3.5 h-3.5 ml-1 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-3.5 h-3.5 ml-1.5 transition-transform group-hover:translate-x-0.5" />
           </div>
-        </div>
+        </button>
       </section>
 
-      {/* Writing Routine & Quick Desk Info */}
-      <section className="bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-2xl p-6 shadow-xs space-y-4">
+      {/* Desk Notes & Reminders */}
+      <section className="bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-lg p-5 space-y-3">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 text-sm font-semibold text-[var(--ink-primary)]">
-            <Bookmark className="w-4 h-4 text-[var(--amber-accent)]" />
-            <h3 className="font-serif-novel">Writers Desk Notes & Reminders</h3>
-          </div>
-          <span className="text-xs text-[var(--ink-muted)] font-mono">
+          <h3 className="font-serif-novel text-sm font-semibold text-[var(--ink-primary)]">
+            Writers Desk Notes &amp; Reminders
+          </h3>
+          <span className="text-[11px] text-[var(--ink-muted)] font-mono">
             Auto-saved locally
           </span>
         </div>
 
-        <div className="p-4 rounded-xl bg-[var(--paper-desk)] border border-[var(--paper-border-subtle)] text-xs text-[var(--ink-secondary)] leading-relaxed">
+        <div className="p-3.5 rounded-md bg-[var(--paper-bg)] border border-[var(--paper-border-subtle)] text-xs text-[var(--ink-secondary)] leading-relaxed">
           {currentProject.project_notes ? (
             <p className="whitespace-pre-wrap">{currentProject.project_notes}</p>
           ) : (

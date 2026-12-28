@@ -2,11 +2,6 @@ import React, { useState, useEffect } from 'react';
 import {
   PanelRightClose,
   PanelRightOpen,
-  Target,
-  FileText,
-  Calendar,
-  Bookmark,
-  BookOpen,
 } from 'lucide-react';
 import { useProject } from '../../context/ProjectContext';
 import { useManuscript } from '../../context/ManuscriptContext';
@@ -56,36 +51,33 @@ export const Inspector: React.FC<InspectorProps> = ({ isOpen, onToggle, onNaviga
     : null;
 
   return (
-    <aside className="w-72 border-l border-[var(--paper-border)] bg-[var(--paper-desk)] flex flex-col justify-between select-none shrink-0 transition-colors">
+    <aside className="w-68 border-l border-[var(--paper-border)] bg-[var(--paper-desk)] flex flex-col justify-between select-none shrink-0 transition-colors">
       {/* Header */}
-      <div className="h-11 border-b border-[var(--paper-border)] px-4 flex items-center justify-between text-xs font-semibold text-[var(--ink-secondary)]">
-        <div className="flex items-center space-x-2">
-          <Bookmark className="w-3.5 h-3.5 text-[var(--amber-accent)]" />
-          <span>Inspector</span>
-        </div>
+      <div className="h-10 border-b border-[var(--paper-border)] px-4 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+        <span>Inspector</span>
         <button
           onClick={onToggle}
           className="p-1 rounded hover:bg-[var(--paper-desk-hover)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors"
           title="Collapse Inspector"
+          aria-label="Collapse Inspector"
         >
-          <PanelRightClose className="w-4 h-4" />
+          <PanelRightClose className="w-3.5 h-3.5" />
         </button>
       </div>
 
       {/* Content */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-6 text-sm">
+      <div className="flex-1 overflow-y-auto p-4 space-y-5 text-sm">
         {/* Active Section Info (if in manuscript mode) */}
         {activeNode && (
-          <div className="bg-[var(--paper-surface)] p-3.5 rounded-lg border border-[var(--paper-border-subtle)] space-y-3">
+          <div className="bg-[var(--paper-surface)] p-3.5 rounded-lg border border-[var(--paper-border)] space-y-3">
             <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-1.5 text-xs font-semibold text-[var(--ink-primary)]">
-                <BookOpen className="w-3.5 h-3.5 text-[var(--amber-accent)]" />
-                <span className="capitalize">{activeNode.node_type} Info</span>
-              </div>
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                {activeNode.node_type}
+              </span>
               <select
                 value={activeNode.status}
                 onChange={(e) => updateNodeStatus(activeNode.id, e.target.value)}
-                className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--paper-desk)] text-[var(--ink-secondary)] border border-[var(--paper-border-subtle)] focus:outline-hidden cursor-pointer capitalize"
+                className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-[var(--paper-desk)] text-[var(--ink-secondary)] border border-[var(--paper-border)] focus:outline-hidden cursor-pointer capitalize"
               >
                 <option value="draft">Draft</option>
                 <option value="in-progress">In Progress</option>
@@ -162,26 +154,25 @@ export const Inspector: React.FC<InspectorProps> = ({ isOpen, onToggle, onNaviga
 
         {/* Writing Target Progress */}
         {goal && (
-          <div className="bg-[var(--paper-surface)] p-3.5 rounded-lg border border-[var(--paper-border-subtle)] space-y-2.5">
+          <div className="bg-[var(--paper-surface)] p-3.5 rounded-lg border border-[var(--paper-border)] space-y-2">
             <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-1.5 text-xs font-medium text-[var(--ink-secondary)]">
-                <Target className="w-3.5 h-3.5 text-[var(--amber-accent)]" />
-                <span>Novel Target</span>
-              </div>
-              <span className="text-xs font-mono font-semibold text-[var(--amber-accent)]">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                Novel Target
+              </span>
+              <span className="text-xs font-mono tabular-nums font-semibold text-[var(--ink-primary)]">
                 {goal.percentage}%
               </span>
             </div>
 
             {/* Progress bar */}
-            <div className="w-full bg-[var(--paper-desk)] h-2 rounded-full overflow-hidden">
+            <div className="w-full bg-[var(--paper-desk)] h-1.5 rounded-full overflow-hidden">
               <div
                 className="bg-[var(--amber-accent)] h-full rounded-full transition-all duration-300"
                 style={{ width: `${Math.min(100, goal.percentage)}%` }}
               />
             </div>
 
-            <div className="flex justify-between text-[11px] text-[var(--ink-muted)] font-mono">
+            <div className="flex justify-between text-[11px] text-[var(--ink-muted)] font-mono tabular-nums">
               <span>{goal.current.toLocaleString()} words</span>
               <span>{goal.target.toLocaleString()} target</span>
             </div>
@@ -261,15 +252,9 @@ export const Inspector: React.FC<InspectorProps> = ({ isOpen, onToggle, onNaviga
       </div>
 
       {/* Footer */}
-      <div className="p-3 border-t border-[var(--paper-border)] text-[11px] text-[var(--ink-muted)] flex items-center justify-between">
-        <div className="flex items-center space-x-1">
-          <Calendar className="w-3 h-3" />
-          <span>WriteIn Desktop</span>
-        </div>
-        <div className="flex items-center space-x-1" title={`WriteIn App Version ${appVersion}`}>
-          <FileText className="w-3 h-3" />
-          <span>{appVersion}</span>
-        </div>
+      <div className="px-4 py-2.5 border-t border-[var(--paper-border)] text-[11px] text-[var(--ink-muted)] flex items-center justify-between font-mono">
+        <span>WriteIn</span>
+        <span title={`WriteIn App Version ${appVersion}`}>{appVersion}</span>
       </div>
     </aside>
   );

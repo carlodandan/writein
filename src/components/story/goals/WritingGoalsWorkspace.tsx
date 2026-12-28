@@ -1,12 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-  Target,
-  Flame,
-  Clock,
-  CheckCircle2,
-  Edit2,
-  Trophy,
-} from 'lucide-react';
+import { Edit2 } from 'lucide-react';
 import { useProject } from '../../../context/ProjectContext';
 import { goalsService } from '../../../services/goalsService';
 import { sessionService } from '../../../services/sessionService';
@@ -106,34 +99,29 @@ export const WritingGoalsWorkspace: React.FC = () => {
   return (
     <div className="flex-1 flex flex-col h-full bg-[var(--paper-bg)] overflow-y-auto">
       {/* Header */}
-      <div className="border-b border-[var(--paper-border)] bg-[var(--paper-surface)] px-8 py-6">
-        <div className="flex items-center space-x-3 mb-1">
-          <Target className="w-6 h-6 text-[var(--amber-accent)]" />
-          <h1 className="font-serif-novel text-2xl font-bold text-[var(--ink-primary)]">
-            Writing Goals & Target Tracker
-          </h1>
-        </div>
-        <p className="text-xs text-[var(--ink-muted)] max-w-xl">
-          Set ambitious targets for your novel, maintain daily writing streaks, and celebrate words on the page.
+      <div className="border-b border-[var(--paper-border)] bg-[var(--paper-surface)] px-8 py-5">
+        <h1 className="font-serif-novel text-2xl font-bold text-[var(--ink-primary)] tracking-tight">
+          Writing Goals
+        </h1>
+        <p className="text-xs text-[var(--ink-muted)] mt-1 max-w-xl">
+          Set targets for your novel, maintain daily writing rhythm, and track completion pace.
         </p>
       </div>
 
-      <div className="p-8 max-w-5xl space-y-8">
+      <div className="p-8 max-w-5xl space-y-6">
         {/* Top 3 Goal Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Card 1: Novel Goal */}
-          <div className="bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-xl p-5 shadow-xs flex flex-col justify-between space-y-4">
+          <div className="bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-lg p-5 flex flex-col justify-between space-y-4">
             <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-2">
-                <Trophy className="w-4 h-4 text-[var(--amber-accent)]" />
-                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
-                  Novel Target
-                </span>
-              </div>
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                Novel Target
+              </span>
               <button
                 onClick={() => setIsEditingNovelTarget(!isEditingNovelTarget)}
                 className="p-1 rounded hover:bg-[var(--paper-desk-hover)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors"
                 title="Edit Target"
+                aria-label="Edit Novel Target"
               >
                 <Edit2 className="w-3.5 h-3.5" />
               </button>
@@ -145,12 +133,12 @@ export const WritingGoalsWorkspace: React.FC = () => {
                   type="number"
                   value={novelTargetInput}
                   onChange={(e) => setNovelTargetInput(e.target.value)}
-                  className="w-full font-mono text-sm px-2.5 py-1.5 rounded border border-[var(--amber-accent)] bg-[var(--paper-desk)] text-[var(--ink-primary)] focus:outline-hidden"
+                  className="w-full font-mono text-sm px-2.5 py-1.5 rounded border border-[var(--amber-accent)] bg-[var(--paper-bg)] text-[var(--ink-primary)] focus:outline-hidden"
                 />
                 <div className="flex space-x-2">
                   <button
                     onClick={handleSaveNovelTarget}
-                    className="px-3 py-1 bg-[var(--amber-accent)] text-white text-xs font-medium rounded hover:opacity-90"
+                    className="px-3 py-1 bg-[var(--amber-accent)] hover:bg-[var(--amber-accent-hover)] text-white text-xs font-medium rounded"
                   >
                     Save
                   </button>
@@ -165,48 +153,44 @@ export const WritingGoalsWorkspace: React.FC = () => {
             ) : (
               <div>
                 <div className="flex items-baseline space-x-1.5">
-                  <span className="font-mono text-3xl font-bold text-[var(--ink-primary)]">
+                  <span className="font-mono tabular-nums text-3xl font-bold text-[var(--ink-primary)]">
                     {novelProgress.percentage}%
                   </span>
                   <span className="text-xs text-[var(--ink-muted)]">completed</span>
                 </div>
-                <div className="text-xs font-mono text-[var(--ink-secondary)] mt-1">
+                <div className="text-xs font-mono tabular-nums text-[var(--ink-secondary)] mt-1">
                   {novelProgress.current.toLocaleString()} / {novelProgress.target.toLocaleString()} words
                 </div>
               </div>
             )}
 
-            <div className="space-y-1">
-              <div className="w-full bg-[var(--paper-desk)] h-2 rounded-full overflow-hidden">
+            <div className="space-y-1.5">
+              <div className="w-full bg-[var(--paper-desk)] h-1.5 rounded-full overflow-hidden">
                 <div
                   className="bg-[var(--amber-accent)] h-full rounded-full transition-all duration-500"
                   style={{ width: `${Math.min(100, novelProgress.percentage)}%` }}
                 />
               </div>
-              <div className="flex justify-between text-[11px] text-[var(--ink-muted)] font-mono">
-                <span>{novelProgress.remaining.toLocaleString()} words remaining</span>
+              <div className="flex justify-between text-[11px] text-[var(--ink-muted)] font-mono tabular-nums">
+                <span>{novelProgress.remaining.toLocaleString()} remaining</span>
                 {novelProgress.isCompleted && (
-                  <span className="text-emerald-600 font-semibold flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3" /> Reached!
-                  </span>
+                  <span className="text-emerald-600 font-semibold">Reached</span>
                 )}
               </div>
             </div>
           </div>
 
           {/* Card 2: Daily Target */}
-          <div className="bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-xl p-5 shadow-xs flex flex-col justify-between space-y-4">
+          <div className="bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-lg p-5 flex flex-col justify-between space-y-4">
             <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-2">
-                <Flame className="w-4 h-4 text-orange-500" />
-                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
-                  Today's Goal
-                </span>
-              </div>
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                Today's Goal
+              </span>
               <button
                 onClick={() => setIsEditingDailyTarget(!isEditingDailyTarget)}
                 className="p-1 rounded hover:bg-[var(--paper-desk-hover)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors"
                 title="Edit Daily Target"
+                aria-label="Edit Daily Target"
               >
                 <Edit2 className="w-3.5 h-3.5" />
               </button>
@@ -218,12 +202,12 @@ export const WritingGoalsWorkspace: React.FC = () => {
                   type="number"
                   value={dailyTargetInput}
                   onChange={(e) => setDailyTargetInput(e.target.value)}
-                  className="w-full font-mono text-sm px-2.5 py-1.5 rounded border border-[var(--amber-accent)] bg-[var(--paper-desk)] text-[var(--ink-primary)] focus:outline-hidden"
+                  className="w-full font-mono text-sm px-2.5 py-1.5 rounded border border-[var(--amber-accent)] bg-[var(--paper-bg)] text-[var(--ink-primary)] focus:outline-hidden"
                 />
                 <div className="flex space-x-2">
                   <button
                     onClick={handleSaveDailyTarget}
-                    className="px-3 py-1 bg-[var(--amber-accent)] text-white text-xs font-medium rounded hover:opacity-90"
+                    className="px-3 py-1 bg-[var(--amber-accent)] hover:bg-[var(--amber-accent-hover)] text-white text-xs font-medium rounded"
                   >
                     Save
                   </button>
@@ -238,46 +222,41 @@ export const WritingGoalsWorkspace: React.FC = () => {
             ) : (
               <div>
                 <div className="flex items-baseline space-x-1.5">
-                  <span className="font-mono text-3xl font-bold text-[var(--ink-primary)]">
+                  <span className="font-mono tabular-nums text-3xl font-bold text-[var(--ink-primary)]">
                     {dailyProgress.percentage}%
                   </span>
                   <span className="text-xs text-[var(--ink-muted)]">of daily target</span>
                 </div>
-                <div className="text-xs font-mono text-[var(--ink-secondary)] mt-1">
+                <div className="text-xs font-mono tabular-nums text-[var(--ink-secondary)] mt-1">
                   {dailyProgress.current.toLocaleString()} / {dailyProgress.target.toLocaleString()} words today
                 </div>
               </div>
             )}
 
-            <div className="space-y-1">
-              <div className="w-full bg-[var(--paper-desk)] h-2 rounded-full overflow-hidden">
+            <div className="space-y-1.5">
+              <div className="w-full bg-[var(--paper-desk)] h-1.5 rounded-full overflow-hidden">
                 <div
-                  className="bg-orange-500 h-full rounded-full transition-all duration-500"
+                  className="bg-[var(--amber-accent)] h-full rounded-full transition-all duration-500"
                   style={{ width: `${Math.min(100, dailyProgress.percentage)}%` }}
                 />
               </div>
-              <div className="flex justify-between text-[11px] text-[var(--ink-muted)] font-mono">
-                <span>{dailyProgress.remaining.toLocaleString()} words left today</span>
+              <div className="flex justify-between text-[11px] text-[var(--ink-muted)] font-mono tabular-nums">
+                <span>{dailyProgress.remaining.toLocaleString()} left today</span>
                 {dailyProgress.isCompleted && (
-                  <span className="text-emerald-600 font-semibold flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3" /> Met!
-                  </span>
+                  <span className="text-emerald-600 font-semibold">Met</span>
                 )}
               </div>
             </div>
           </div>
 
           {/* Card 3: Writing Rhythm / Weekly Overview */}
-          <div className="bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-xl p-5 shadow-xs flex flex-col justify-between space-y-4">
-            <div className="flex items-center space-x-2">
-              <Clock className="w-4 h-4 text-emerald-600" />
-              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
-                7-Day Velocity
-              </span>
-            </div>
+          <div className="bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-lg p-5 flex flex-col justify-between space-y-4">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+              7-Day Velocity
+            </span>
 
             <div>
-              <div className="font-mono text-3xl font-bold text-[var(--ink-primary)]">
+              <div className="font-mono tabular-nums text-3xl font-bold text-[var(--ink-primary)]">
                 {(sessionStats?.week_words || 0).toLocaleString()}
               </div>
               <div className="text-xs text-[var(--ink-muted)] mt-1">
@@ -285,7 +264,7 @@ export const WritingGoalsWorkspace: React.FC = () => {
               </div>
             </div>
 
-            <div className="pt-2 border-t border-[var(--paper-border-subtle)] flex items-center justify-between text-[11px] font-mono text-[var(--ink-muted)]">
+            <div className="pt-2.5 border-t border-[var(--paper-border-subtle)] flex items-center justify-between text-[11px] font-mono tabular-nums text-[var(--ink-muted)]">
               <span>Today: {sessionStats?.today_sessions || 0} session(s)</span>
               <span>Avg: {sessionStats?.avg_session_words || 0} w/session</span>
             </div>
@@ -293,31 +272,31 @@ export const WritingGoalsWorkspace: React.FC = () => {
         </div>
 
         {/* Milestone Projections */}
-        <div className="bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-xl p-6 shadow-xs space-y-4">
-          <div className="flex items-center space-x-2 text-sm font-semibold text-[var(--ink-primary)]">
-            <span>Milestone Projections</span>
-          </div>
+        <div className="bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-lg p-5 space-y-4">
+          <h2 className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+            Milestone Projections
+          </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-            <div className="p-3.5 rounded-lg bg-[var(--paper-desk)] border border-[var(--paper-border-subtle)] space-y-1">
+            <div className="p-3.5 rounded-md bg-[var(--paper-bg)] border border-[var(--paper-border-subtle)] space-y-1">
               <span className="text-[var(--ink-muted)]">At 500 words/day</span>
-              <div className="font-mono text-base font-bold text-[var(--ink-primary)]">
+              <div className="font-mono tabular-nums text-base font-bold text-[var(--ink-primary)]">
                 {Math.max(1, Math.ceil(novelProgress.remaining / 500))} days
               </div>
               <p className="text-[10px] text-[var(--ink-muted)]">to reach novel target</p>
             </div>
 
-            <div className="p-3.5 rounded-lg bg-[var(--paper-desk)] border border-[var(--paper-border-subtle)] space-y-1">
+            <div className="p-3.5 rounded-md bg-[var(--paper-bg)] border border-[var(--paper-border-subtle)] space-y-1">
               <span className="text-[var(--ink-muted)]">At 1,000 words/day</span>
-              <div className="font-mono text-base font-bold text-[var(--ink-primary)]">
+              <div className="font-mono tabular-nums text-base font-bold text-[var(--ink-primary)]">
                 {Math.max(1, Math.ceil(novelProgress.remaining / 1000))} days
               </div>
               <p className="text-[10px] text-[var(--ink-muted)]">to reach novel target</p>
             </div>
 
-            <div className="p-3.5 rounded-lg bg-[var(--paper-desk)] border border-[var(--paper-border-subtle)] space-y-1">
+            <div className="p-3.5 rounded-md bg-[var(--paper-bg)] border border-[var(--paper-border-subtle)] space-y-1">
               <span className="text-[var(--ink-muted)]">At 2,000 words/day (NaNoWriMo)</span>
-              <div className="font-mono text-base font-bold text-[var(--ink-primary)]">
+              <div className="font-mono tabular-nums text-base font-bold text-[var(--ink-primary)]">
                 {Math.max(1, Math.ceil(novelProgress.remaining / 2000))} days
               </div>
               <p className="text-[10px] text-[var(--ink-muted)]">to reach novel target</p>

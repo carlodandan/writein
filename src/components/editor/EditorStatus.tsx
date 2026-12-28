@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2, Clock, AlertCircle, RefreshCw } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
 import { SaveStatus } from '../../context/ManuscriptContext';
 
 interface EditorStatusProps {
@@ -25,30 +25,30 @@ export const EditorStatus: React.FC<EditorStatusProps> = ({
     switch (saveStatus) {
       case 'saving':
         return (
-          <div className="flex items-center space-x-1 text-[var(--amber-accent)]">
+          <div className="flex items-center space-x-1.5 text-[var(--amber-accent)]">
             <RefreshCw className="w-3 h-3 animate-spin" />
             <span>Saving changes...</span>
           </div>
         );
       case 'unsaved':
         return (
-          <div className="flex items-center space-x-1 text-[var(--ink-muted)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-400 inline-block" />
+          <div className="flex items-center space-x-1.5 text-[var(--ink-muted)]">
+            <span className="w-1.5 h-1.5 rounded-full bg-amber-500 inline-block" />
             <span>Unsaved edits</span>
           </div>
         );
       case 'error':
         return (
-          <div className="flex items-center space-x-1 text-red-600 dark:text-red-400">
-            <AlertCircle className="w-3 h-3" />
+          <div className="flex items-center space-x-1.5 text-red-600 dark:text-red-400">
+            <span className="w-1.5 h-1.5 rounded-full bg-red-500 inline-block" />
             <span>Autosave failed</span>
           </div>
         );
       case 'saved':
       default:
         return (
-          <div className="flex items-center space-x-1 text-emerald-600 dark:text-emerald-400">
-            <CheckCircle2 className="w-3 h-3" />
+          <div className="flex items-center space-x-1.5 text-[var(--ink-secondary)]">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 inline-block" />
             <span>
               Saved{' '}
               {lastSavedTime
@@ -61,12 +61,12 @@ export const EditorStatus: React.FC<EditorStatusProps> = ({
   };
 
   return (
-    <div className="h-7 border-t border-[var(--paper-border)] bg-[var(--paper-surface)] flex items-center justify-between px-4 text-[11px] text-[var(--ink-muted)] font-mono select-none shrink-0 transition-colors">
+    <div className="h-7 border-t border-[var(--paper-border)] bg-[var(--paper-surface)] flex items-center justify-between px-4 text-[11px] text-[var(--ink-muted)] font-mono tabular-nums select-none shrink-0 transition-colors">
       {/* Left: Save state */}
       <div>{renderSaveState()}</div>
 
       {/* Right: Metrics */}
-      <div className="flex items-center space-x-3">
+      <div className="flex items-center space-x-2.5">
         <span>
           <strong className="text-[var(--ink-secondary)]">{wordCount.toLocaleString()}</strong> words
           {sessionWords !== undefined && sessionWords > 0 && (
@@ -75,7 +75,7 @@ export const EditorStatus: React.FC<EditorStatusProps> = ({
             </span>
           )}
         </span>
-        <span className="text-[var(--paper-border)]">•</span>
+        <span className="text-[var(--paper-border)]">·</span>
         <span
           className="cursor-help"
           title={`${characterCount.toLocaleString()} characters (${(characterCountNoSpaces ?? characterCount).toLocaleString()} excluding spaces)`}
@@ -87,11 +87,8 @@ export const EditorStatus: React.FC<EditorStatusProps> = ({
             </span>
           )}
         </span>
-        <span className="text-[var(--paper-border)]">•</span>
-        <span className="flex items-center space-x-1">
-          <Clock className="w-3 h-3" />
-          <span>~{readingTimeMinutes} min read</span>
-        </span>
+        <span className="text-[var(--paper-border)]">·</span>
+        <span>~{readingTimeMinutes} min read</span>
       </div>
     </div>
   );

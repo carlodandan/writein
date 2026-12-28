@@ -2,11 +2,9 @@ import React, { useState, useMemo } from 'react';
 import {
   Search,
   Plus,
-  Users,
   Edit2,
   Trash2,
   HeartHandshake,
-  ExternalLink,
 } from 'lucide-react';
 import {
   Character,
@@ -102,9 +100,9 @@ export const CharacterListView: React.FC<CharacterListViewProps> = ({
         {/* New Character Button */}
         <button
           onClick={onOpenNewModal}
-          className="flex items-center space-x-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--amber-accent)] text-stone-900 text-xs font-semibold hover:brightness-105 transition-all shadow-xs"
+          className="flex items-center space-x-1.5 px-3.5 py-1.5 rounded-md bg-[var(--amber-accent)] hover:bg-[var(--amber-accent-hover)] text-white text-xs font-medium transition-colors"
         >
-          <Plus className="w-4 h-4" />
+          <Plus className="w-3.5 h-3.5" />
           <span>New Character</span>
         </button>
       </div>
@@ -112,15 +110,14 @@ export const CharacterListView: React.FC<CharacterListViewProps> = ({
       {/* Characters Grid */}
       <div className="flex-1 overflow-y-auto p-6">
         {filteredCharacters.length === 0 ? (
-          <div className="max-w-md mx-auto my-12 text-center space-y-4 p-8 bg-[var(--paper-surface)] rounded-2xl border border-[var(--paper-border)]">
-            <Users className="w-12 h-12 mx-auto text-[var(--amber-accent)] opacity-60" />
+          <div className="max-w-sm mx-auto my-12 text-center space-y-4 p-8 bg-[var(--paper-surface)] rounded-lg border border-[var(--paper-border)]">
             <div className="space-y-1">
               <h3 className="font-serif-novel text-base font-semibold text-[var(--ink-primary)]">
                 {searchQuery || selectedRole !== 'all'
                   ? 'No characters match your filter'
                   : 'No characters created yet'}
               </h3>
-              <p className="text-xs text-[var(--ink-muted)]">
+              <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
                 {searchQuery || selectedRole !== 'all'
                   ? 'Try changing your search term or selecting another role tab.'
                   : 'Start building your story cast, protagonists, villains, and allies.'}
@@ -129,9 +126,9 @@ export const CharacterListView: React.FC<CharacterListViewProps> = ({
             {(!searchQuery && selectedRole === 'all') && (
               <button
                 onClick={onOpenNewModal}
-                className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-lg bg-[var(--amber-accent)] text-stone-900 text-xs font-semibold hover:brightness-105 transition-all"
+                className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-md bg-[var(--amber-accent)] hover:bg-[var(--amber-accent-hover)] text-white text-xs font-medium transition-colors"
               >
-                <Plus className="w-4 h-4" />
+                <Plus className="w-3.5 h-3.5" />
                 <span>Create First Character</span>
               </button>
             )}
@@ -155,14 +152,14 @@ export const CharacterListView: React.FC<CharacterListViewProps> = ({
               return (
                 <div
                   key={char.id}
-                  className="bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-xl p-5 hover:border-[var(--paper-border-subtle)] hover:shadow-sm transition-all flex flex-col justify-between group"
+                  className="bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-lg p-5 hover:border-[var(--ink-muted)] transition-colors flex flex-col justify-between group"
                 >
                   <div className="space-y-3">
                     {/* Top Row: Avatar & Role */}
-                    <div className="flex items-start justify-between">
-                      <div className="flex items-center space-x-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center space-x-3 min-w-0">
                         <div
-                          className="w-11 h-11 rounded-full flex items-center justify-center font-serif-novel font-bold text-sm border shadow-2xs"
+                          className="w-10 h-10 rounded-full flex items-center justify-center font-serif-novel font-bold text-xs border shrink-0"
                           style={{
                             backgroundColor: roleStyling.nodeBg,
                             color: roleStyling.nodeText,
@@ -171,10 +168,10 @@ export const CharacterListView: React.FC<CharacterListViewProps> = ({
                         >
                           {initials}
                         </div>
-                        <div>
+                        <div className="min-w-0">
                           <h4
                             onClick={() => onSelectCharacter(char)}
-                            className="font-serif-novel text-base font-bold text-[var(--ink-primary)] hover:text-[var(--amber-accent)] cursor-pointer transition-colors"
+                            className="font-serif-novel text-base font-bold text-[var(--ink-primary)] hover:text-[var(--amber-accent)] cursor-pointer transition-colors truncate"
                           >
                             {char.name}
                           </h4>
@@ -187,7 +184,7 @@ export const CharacterListView: React.FC<CharacterListViewProps> = ({
                       </div>
 
                       <span
-                        className="px-2 py-0.5 rounded-full text-[10px] uppercase font-bold tracking-wider border font-mono"
+                        className="px-2 py-0.5 rounded text-[10px] uppercase font-medium tracking-wider border font-mono shrink-0"
                         style={{
                           backgroundColor: roleStyling.badgeBg,
                           color: roleStyling.badgeText,
@@ -203,28 +200,25 @@ export const CharacterListView: React.FC<CharacterListViewProps> = ({
                       {char.description || char.motivations || 'No description added yet.'}
                     </p>
 
-                    {/* Metadata Badges */}
-                    <div className="flex items-center space-x-2 text-[11px] text-[var(--ink-muted)] pt-1">
+                    {/* Metadata */}
+                    <div className="flex items-center space-x-2 text-[11px] font-mono text-[var(--ink-muted)] pt-1">
                       {char.age && (
-                        <span className="bg-[var(--paper-desk)] px-2 py-0.5 rounded border border-[var(--paper-border)]">
-                          Age {char.age}
-                        </span>
+                        <>
+                          <span>Age {char.age}</span>
+                          <span>·</span>
+                        </>
                       )}
-                      <span className="bg-[var(--paper-desk)] px-2 py-0.5 rounded border border-[var(--paper-border)] flex items-center space-x-1">
-                        <HeartHandshake className="w-3 h-3 text-[var(--amber-accent)]" />
-                        <span>{charRels.length} links</span>
-                      </span>
+                      <span>{charRels.length} links</span>
                     </div>
                   </div>
 
                   {/* Card Footer Actions */}
-                  <div className="pt-4 mt-3 border-t border-[var(--paper-border)] flex items-center justify-between">
+                  <div className="pt-3.5 mt-3 border-t border-[var(--paper-border-subtle)] flex items-center justify-between">
                     <button
                       onClick={() => onSelectCharacter(char)}
-                      className="text-xs text-[var(--ink-secondary)] hover:text-[var(--amber-accent)] font-medium flex items-center space-x-1 transition-colors"
+                      className="text-xs text-[var(--ink-secondary)] hover:text-[var(--amber-accent)] font-medium transition-colors"
                     >
-                      <span>View Profile</span>
-                      <ExternalLink className="w-3 h-3" />
+                      View Profile
                     </button>
 
                     <div className="flex items-center space-x-1 opacity-80 group-hover:opacity-100 transition-opacity">

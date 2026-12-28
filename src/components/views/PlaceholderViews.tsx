@@ -133,8 +133,8 @@ export const SettingsView: React.FC<{
         <UpdateCheck />
 
         {/* Release Notes & What's New */}
-        <div className="bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-xl p-5 space-y-4">
-          <div className="flex items-center justify-between">
+        <div className="bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-lg p-5 space-y-4">
+          <div className="flex items-center justify-between gap-4">
             <div>
               <h3 className="font-serif-novel text-base font-semibold text-[var(--ink-primary)]">
                 Release Notes & What's New
@@ -147,7 +147,7 @@ export const SettingsView: React.FC<{
               <button
                 type="button"
                 onClick={onOpenChangelog}
-                className="px-3 py-1.5 rounded-lg border border-[var(--paper-border)] hover:bg-[var(--paper-desk-hover)] text-xs font-medium text-[var(--ink-primary)] transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded-md border border-[var(--paper-border)] hover:bg-[var(--paper-desk-hover)] text-xs font-medium text-[var(--ink-primary)] transition-colors shrink-0"
               >
                 View What's New
               </button>
@@ -156,7 +156,7 @@ export const SettingsView: React.FC<{
         </div>
 
         {/* Appearance */}
-        <div className="bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-xl p-5 space-y-4">
+        <div className="bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-lg p-5 space-y-4">
           <h3 className="font-serif-novel text-base font-semibold text-[var(--ink-primary)]">
             Appearance
           </h3>
@@ -164,15 +164,15 @@ export const SettingsView: React.FC<{
             <label className="block text-xs font-medium text-[var(--ink-secondary)] mb-2">
               Theme Mode
             </label>
-            <div className="flex space-x-3">
+            <div className="inline-flex p-0.5 rounded-md bg-[var(--paper-desk)] border border-[var(--paper-border)]">
               {(['light', 'dark', 'system'] as const).map((mode) => (
                 <button
                   key={mode}
                   onClick={() => setTheme(mode)}
-                  className={`px-4 py-2 rounded-lg text-xs capitalize font-medium border transition-colors ${
+                  className={`px-3.5 py-1.5 rounded text-xs capitalize font-medium transition-colors ${
                     theme === mode
-                      ? 'border-[var(--amber-accent)] bg-[var(--amber-soft)] text-[var(--amber-accent)] font-semibold'
-                      : 'border-[var(--paper-border)] bg-[var(--paper-desk)] text-[var(--ink-secondary)] hover:border-[var(--paper-border-subtle)]'
+                      ? 'bg-[var(--paper-surface)] text-[var(--ink-primary)] shadow-2xs border border-[var(--paper-border)]'
+                      : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)] border border-transparent'
                   }`}
                 >
                   {mode}
@@ -183,14 +183,14 @@ export const SettingsView: React.FC<{
         </div>
 
         {/* Local Storage Info */}
-        <div className="bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-xl p-5 space-y-3">
+        <div className="bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-lg p-5 space-y-3">
           <h3 className="font-serif-novel text-base font-semibold text-[var(--ink-primary)]">
             Local Data & Offline Sovereignty
           </h3>
           <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
             WriteIn operates entirely on your local machine with SQLite. No telemetry, no cloud sync required, no accounts. All novel databases are stored in your user application directory.
           </p>
-          <div className="p-3 bg-[var(--paper-desk)] border border-[var(--paper-border)] rounded-lg font-mono text-xs text-[var(--ink-secondary)]">
+          <div className="p-3 bg-[var(--paper-bg)] border border-[var(--paper-border)] rounded-md font-mono text-xs text-[var(--ink-secondary)]">
             Database Engine: SQLite 3 (WAL mode, foreign keys active)
           </div>
         </div>

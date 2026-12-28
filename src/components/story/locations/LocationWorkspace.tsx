@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { Search, Plus, MapPin, Edit2, Trash2, ExternalLink, Wind, Users } from 'lucide-react';
+import { Search, Plus, Edit2, Trash2, ExternalLink, Users } from 'lucide-react';
 import { useProject } from '../../../context/ProjectContext';
 import { locationService } from '../../../services/locationService';
 import {
@@ -120,14 +120,13 @@ export const LocationWorkspace: React.FC<LocationWorkspaceProps> = ({
   return (
     <div className="flex-1 flex flex-col h-full overflow-hidden bg-[var(--paper-bg)]">
       {/* Top Header */}
-      <div className="h-12 border-b border-[var(--paper-border)] bg-[var(--paper-surface)] px-6 flex items-center justify-between shrink-0">
-        <div className="flex items-center space-x-3">
-          <MapPin className="w-4 h-4 text-[var(--amber-accent)]" />
-          <h1 className="font-serif-novel text-base font-bold text-[var(--ink-primary)]">
-            World Geography & Settings
+      <div className="h-11 border-b border-[var(--paper-border)] bg-[var(--paper-surface)] px-6 flex items-center justify-between shrink-0">
+        <div className="flex items-baseline space-x-2.5">
+          <h1 className="font-serif-novel text-base font-semibold text-[var(--ink-primary)]">
+            Locations &amp; Settings
           </h1>
-          <span className="text-xs text-[var(--ink-muted)] font-mono">
-            ({locations.length} places)
+          <span className="text-xs text-[var(--ink-muted)] font-mono tabular-nums">
+            {locations.length}
           </span>
         </div>
 
@@ -136,9 +135,9 @@ export const LocationWorkspace: React.FC<LocationWorkspaceProps> = ({
             setEditingLocation(null);
             setIsFormOpen(true);
           }}
-          className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-[var(--amber-accent)] text-stone-900 text-xs font-semibold hover:brightness-105 transition-all shadow-xs"
+          className="flex items-center space-x-1.5 px-3 py-1.5 rounded-md bg-[var(--amber-accent)] hover:bg-[var(--amber-accent-hover)] text-white text-xs font-medium transition-colors"
         >
-          <Plus className="w-4 h-4" />
+          <Plus className="w-3.5 h-3.5" />
           <span>New Location</span>
         </button>
       </div>
@@ -193,15 +192,14 @@ export const LocationWorkspace: React.FC<LocationWorkspaceProps> = ({
             Loading locations...
           </div>
         ) : filteredLocations.length === 0 ? (
-          <div className="max-w-md mx-auto my-12 text-center space-y-4 p-8 bg-[var(--paper-surface)] rounded-2xl border border-[var(--paper-border)] shadow-xs">
-            <MapPin className="w-12 h-12 mx-auto text-[var(--amber-accent)] opacity-60" />
+          <div className="max-w-sm mx-auto my-12 text-center space-y-4 p-8 bg-[var(--paper-surface)] rounded-lg border border-[var(--paper-border)]">
             <div className="space-y-1">
               <h3 className="font-serif-novel text-base font-semibold text-[var(--ink-primary)]">
                 {searchQuery || selectedType !== 'all'
                   ? 'No locations match your filter'
                   : 'No locations mapped yet'}
               </h3>
-              <p className="text-xs text-[var(--ink-muted)]">
+              <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
                 {searchQuery || selectedType !== 'all'
                   ? 'Try a different search keyword or clear the type filter.'
                   : 'Define cities, chambers, kingdoms, landmarks, and mystical sanctuaries.'}
@@ -213,9 +211,9 @@ export const LocationWorkspace: React.FC<LocationWorkspaceProps> = ({
                   setEditingLocation(null);
                   setIsFormOpen(true);
                 }}
-                className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-lg bg-[var(--amber-accent)] text-stone-900 text-xs font-semibold hover:brightness-105 transition-all shadow-xs"
+                className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-md bg-[var(--amber-accent)] hover:bg-[var(--amber-accent-hover)] text-white text-xs font-medium transition-colors"
               >
-                <Plus className="w-4 h-4" />
+                <Plus className="w-3.5 h-3.5" />
                 <span>Create First Location</span>
               </button>
             )}
@@ -226,7 +224,7 @@ export const LocationWorkspace: React.FC<LocationWorkspaceProps> = ({
               return (
                 <div
                   key={loc.id}
-                  className="bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-xl p-5 hover:border-[var(--paper-border-subtle)] hover:shadow-sm transition-all flex flex-col justify-between group"
+                  className="bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-lg p-5 hover:border-[var(--ink-muted)] transition-colors flex flex-col justify-between group"
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between">
@@ -253,9 +251,8 @@ export const LocationWorkspace: React.FC<LocationWorkspaceProps> = ({
 
                     {/* Atmosphere snippet */}
                     {loc.atmosphere && (
-                      <div className="p-2.5 rounded-lg bg-[var(--paper-bg)] border border-[var(--paper-border)] text-[11px] text-[var(--ink-muted)] flex items-start space-x-1.5 line-clamp-2">
-                        <Wind className="w-3.5 h-3.5 text-cyan-600 shrink-0 mt-0.5" />
-                        <span className="italic">{loc.atmosphere}</span>
+                      <div className="p-2.5 rounded-md bg-[var(--paper-bg)] border border-[var(--paper-border-subtle)] text-[11px] text-[var(--ink-muted)] line-clamp-2 italic">
+                        {loc.atmosphere}
                       </div>
                     )}
 

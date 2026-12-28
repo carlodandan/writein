@@ -2,43 +2,45 @@
 
 @layer base {
   :root {
-    --paper-bg: #FAF8F5;
+    --paper-bg: #F8F9FA;
     --paper-surface: #FFFFFF;
-    --paper-desk: #F3EFE6;
-    --paper-desk-hover: #EAE4D7;
-    --paper-border: #E6E0D4;
-    --paper-border-subtle: #EDE8DE;
-    --ink-primary: #24201D;
-    --ink-secondary: #57524E;
-    --ink-muted: #8C857B;
-    --ink-faint: #B5AFA6;
-    --amber-accent: #C26100;
-    --amber-accent-hover: #A35200;
-    --amber-soft: #FEF3C7;
-    --amber-soft-border: #FDE68A;
+    --paper-desk: #F1F3F5;
+    --paper-desk-hover: #E6E9EE;
+    --paper-border: #DCE1E7;
+    --paper-border-subtle: #E8ECEF;
+    --ink-primary: #181C20;
+    --ink-secondary: #49525C;
+    --ink-muted: #737D88;
+    --ink-faint: #A3ACB7;
+    --amber-accent: #233D59;
+    --amber-accent-hover: #1A2F45;
+    --amber-soft: #EAF0F6;
+    --amber-soft-border: #C5D4E4;
   }
 
   .dark {
-    --paper-bg: #1A1715;
-    --paper-surface: #24201D;
-    --paper-desk: #141210;
-    --paper-desk-hover: #1E1B18;
-    --paper-border: #38332E;
-    --paper-border-subtle: #2C2824;
-    --ink-primary: #F5F2EB;
-    --ink-secondary: #C7C1B7;
-    --ink-muted: #8C857B;
-    --ink-faint: #57524E;
-    --amber-accent: #D97706;
-    --amber-accent-hover: #F59E0B;
-    --amber-soft: #3D2800;
-    --amber-soft-border: #78350F;
+    --paper-bg: #121417;
+    --paper-surface: #191C21;
+    --paper-desk: #0E1013;
+    --paper-desk-hover: #20242B;
+    --paper-border: #2A2F37;
+    --paper-border-subtle: #22262D;
+    --ink-primary: #F3F5F7;
+    --ink-secondary: #C1C8D1;
+    --ink-muted: #88929E;
+    --ink-faint: #535B66;
+    --amber-accent: #4F7CAC;
+    --amber-accent-hover: #6693C2;
+    --amber-soft: #1A2B3E;
+    --amber-soft-border: #2C4969;
   }
 
   body {
     background-color: var(--paper-bg);
     color: var(--ink-primary);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     margin: 0;
     padding: 0;
     user-select: none;
@@ -46,10 +48,19 @@
     height: 100vh;
     width: 100vw;
   }
+
+  button:not(:disabled),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
 .font-serif-novel {
   font-family: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Custom subtle scrollbar for desk theme */
