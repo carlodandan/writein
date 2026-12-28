@@ -169,6 +169,18 @@
   color: var(--ink-primary);
 }
 
+.ProseMirror p {
+  text-indent: 2em;
+}
+
+.ProseMirror blockquote p,
+.ProseMirror li p,
+.ProseMirror p[style*="text-align: center"],
+.ProseMirror p[style*="text-align: right"],
+.ProseMirror p.is-editor-empty:first-child {
+  text-indent: 0;
+}
+
 .editor-spacing-normal .ProseMirror p {
   margin-top: 0;
   margin-bottom: 0.9em;

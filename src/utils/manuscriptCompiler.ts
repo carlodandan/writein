@@ -279,12 +279,9 @@ function wrapInHtmlDocument(title: string, bodyContent: string): string {
       margin-bottom: 3rem;
     }
     p {
-      text-indent: 1.5rem;
+      text-indent: 2em;
       margin: 0 0 0.5rem;
       text-align: justify;
-    }
-    p:first-of-type, .chapter-title + p, .part-title + p {
-      text-indent: 0;
     }
     .scene-separator {
       text-align: center;
