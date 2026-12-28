@@ -53,6 +53,7 @@ jobs:
         run: pnpm install
 
       - name: Build & Publish Release with Updater Artifacts
+        id: tauri_release
         uses: tauri-apps/tauri-action@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -65,3 +66,20 @@ jobs:
           releaseDraft: false
           prerelease: ${{ github.ref_name == 'staging' }}
           args: ${{ matrix.args }}
+
+      - name: Setup WinApp CLI
+        if: matrix.platform == 'windows-latest'
+        uses: microsoft/setup-WinAppCli@v0.3
+
+      - name: Package MSIX from built app and dist
+        if: matrix.platform == 'windows-latest'
+        shell: cmd
+        run: copy /Y src-tauri\target\release\write-in.exe dist\ >nul && winapp pack .\dist --no-sign
+
+      - name: Upload MSIX Workflow Artifact
+        if: matrix.platform == 'windows-latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: writein-windows-msix
+          path: '*.msix'
+          if-no-files-found: error
