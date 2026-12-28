@@ -17,10 +17,59 @@ export interface ReleaseNote {
 
 export const RELEASES: ReleaseNote[] = [
   {
+    version: 'v4.4.0',
+    date: 'December 28, 2026',
+    title: 'Deep Ink Brand Refresh, Streamlined UI & Full Accessibility Suite',
+    badge: 'Latest',
+    highlights: [
+      {
+        title: 'Refined Editorial UI & #233D59 Brand Palette',
+        description: 'Adopted a calm Deep Ink Navy (#233D59) palette with crisp white and charcoal surfaces, removing decorative clutter across every workspace for a distraction-free studio.',
+      },
+      {
+        title: 'Full WCAG Accessibility Suite',
+        description: 'Added High-Contrast Light & Dark modes, Dyslexia-Friendly reading mode, offline Read-Aloud proofreading, full keyboard navigation, and an accessible List View for the Relationship Map.',
+      },
+      {
+        title: 'Manuscript Indentation, Spacing & Paste Fixes',
+        description: 'Fixed paragraph spacing and typography preferences, added automatic first-line paragraph indentation across the editor and exports, and hardened clipboard pasting.',
+      },
+    ],
+    details: [
+      {
+        category: 'Added',
+        items: [
+          'WCAG AAA High-Contrast Mode (Light & Dark) toggle in Preferences > Appearance & Accessibility.',
+          'Dyslexia-Friendly Reading Mode with humanist letterforms, wider letter/word spacing, and left-aligned prose.',
+          'Offline Read-Aloud proofreading button in the Editor Toolbar powered by the local Web Speech API.',
+          'Global :focus-visible rings, Skip-to-main-content link, ARIA landmarks, toolbar aria-pressed states, and aria-live autosave announcements.',
+          'Keyboard-accessible Manuscript Tree navigation (Enter/Space/Arrow/F2), Alt+Up/Down reordering, and Character Relationship Map List View table.',
+          'Automatic first-line paragraph indentation (2em) across the manuscript editor and compiled HTML/DOCX exports.',
+          'Microsoft Store MSIX packaging support, PRIVACY.md, and docs/BRAND.md.',
+        ],
+      },
+      {
+        category: 'Changed',
+        items: [
+          'Switched primary brand palette from amber to Deep Ink Navy (#233D59 light / #4F7CAC dark) across the app, splashscreen, and website.',
+          'Removed decorative colored icon boxes, oversized empty-state icons, and redundant icon prefixes across Project Desk, Characters, Locations, Worldbuilding, Goals, and Statistics.',
+          'Upgraded website with Microsoft Store & macOS/Linux Alpha/Beta downloads, authentic Interactive Desk Simulator, CSP header, and evergreen og-image.webp.',
+        ],
+      },
+      {
+        category: 'Fixed',
+        items: [
+          'Fixed Paragraph Spacing (Standard/Wide) and Font Family/Size/Line Height inheritance inside the TipTap editor.',
+          'Fixed Ctrl+Shift+V and Plain Text clipboard pasting, eliminated duplicate text on nested block pastes, and normalized Google Docs/Word bold/italic spans in Keep Format mode.',
+          'Corrected MSIX manifest display and publisher name metadata.',
+        ],
+      },
+    ],
+  },
+  {
     version: 'v4.3.1',
     date: 'November 13, 2026',
     title: 'Multi-Platform Desktop Support, Security Hardening & Web SEO',
-    badge: 'Latest',
     highlights: [
       {
         title: 'macOS & Linux Multi-Platform Support',
