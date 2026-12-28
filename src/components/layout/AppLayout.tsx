@@ -52,6 +52,10 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
 
   return (
     <div className="h-screen w-screen flex flex-col overflow-hidden bg-[var(--paper-bg)] text-[var(--ink-primary)]">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
       {/* Header bar (hidden in distraction-free mode) */}
       {!isDistractionFree && (
         <HeaderBar
@@ -79,7 +83,12 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
         )}
 
         {/* Central Workspace */}
-        <main className="flex-1 flex flex-col overflow-y-auto bg-[var(--paper-bg)] relative">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          aria-label="Main workspace"
+          className="flex-1 flex flex-col overflow-y-auto bg-[var(--paper-bg)] relative focus:outline-hidden"
+        >
           {children}
         </main>
 

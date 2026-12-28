@@ -64,6 +64,7 @@ export interface EditorPreferences {
   editorWidth: 'narrow' | 'medium' | 'wide';
   focusModeEnabled: boolean;
   typewriterMode: boolean;
+  dyslexiaFriendly?: boolean;
   pasteBehavior?: PasteBehavior;
 }
 
@@ -75,5 +76,6 @@ export const DEFAULT_EDITOR_PREFERENCES: EditorPreferences = {
   editorWidth: 'medium',
   focusModeEnabled: false,
   typewriterMode: false,
+  dyslexiaFriendly: false,
   pasteBehavior: 'match-style',
 };

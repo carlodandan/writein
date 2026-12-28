@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { X, Book } from 'lucide-react';
 import { useProject } from '../../context/ProjectContext';
+import { useAccessibleDialog } from '../../hooks/useAccessibleDialog';
 
 interface CreateProjectModalProps {
   isOpen: boolean;
@@ -42,6 +43,7 @@ export const CreateProjectModal: React.FC<CreateProjectModalProps> = ({
   const [description, setDescription] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const { dialogProps, titleId } = useAccessibleDialog({ isOpen, onClose });
 
   if (!isOpen) return null;
 
@@ -79,18 +81,23 @@ export const CreateProjectModal: React.FC<CreateProjectModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
-      <div className="w-full max-w-lg bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+      <div
+        {...dialogProps}
+        className="w-full max-w-lg bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 focus:outline-hidden"
+      >
         {/* Header */}
         <div className="px-6 py-4 border-b border-[var(--paper-border)] flex items-center justify-between bg-[var(--paper-desk)]">
           <div className="flex items-center space-x-2 text-[var(--ink-primary)]">
-            <Book className="w-5 h-5 text-[var(--amber-accent)]" />
-            <h2 className="font-serif-novel text-lg font-semibold">New Novel Project</h2>
+            <Book aria-hidden="true" className="w-5 h-5 text-[var(--amber-accent)]" />
+            <h2 id={titleId} className="font-serif-novel text-lg font-semibold">New Novel Project</h2>
           </div>
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Close dialog"
             className="p-1 rounded-md text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--paper-desk-hover)] transition-colors"
           >
-            <X className="w-5 h-5" />
+            <X aria-hidden="true" className="w-5 h-5" />
           </button>
         </div>
 

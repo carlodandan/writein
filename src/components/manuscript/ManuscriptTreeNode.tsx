@@ -10,6 +10,8 @@ import {
   Copy,
   Trash2,
   Edit2,
+  ArrowUp,
+  ArrowDown,
 } from 'lucide-react';
 import type { TreeNode } from '../../utils/manuscriptHierarchy';
 import { useManuscript } from '../../context/ManuscriptContext';
@@ -22,6 +24,7 @@ interface ManuscriptTreeNodeProps {
   onDragStart: (e: React.DragEvent, id: string) => void;
   onDragOver: (e: React.DragEvent, id: string) => void;
   onDrop: (e: React.DragEvent, targetId: string) => void;
+  onMoveOrder?: (id: string, direction: 'up' | 'down') => void;
 }
 
 export const ManuscriptTreeNode: React.FC<ManuscriptTreeNodeProps> = ({
@@ -32,6 +35,7 @@ export const ManuscriptTreeNode: React.FC<ManuscriptTreeNodeProps> = ({
   onDragStart,
   onDragOver,
   onDrop,
+  onMoveOrder,
 }) => {
   const { node, children } = treeNode;
   const { renameNode, deleteNode, duplicateNode, createNode } = useManuscript();
@@ -97,14 +101,46 @@ export const ManuscriptTreeNode: React.FC<ManuscriptTreeNodeProps> = ({
     }
   };
 
+  const handleRowKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (isRenaming || e.target !== e.currentTarget) return;
+
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onSelect(node.id);
+    } else if (e.key === 'ArrowRight' && hasChildren && !isExpanded) {
+      e.preventDefault();
+      setIsExpanded(true);
+    } else if (e.key === 'ArrowLeft' && hasChildren && isExpanded) {
+      e.preventDefault();
+      setIsExpanded(false);
+    } else if (e.altKey && e.key === 'ArrowUp' && onMoveOrder) {
+      e.preventDefault();
+      onMoveOrder(node.id, 'up');
+    } else if (e.altKey && e.key === 'ArrowDown' && onMoveOrder) {
+      e.preventDefault();
+      onMoveOrder(node.id, 'down');
+    } else if (e.key === 'F2') {
+      e.preventDefault();
+      setIsRenaming(true);
+    }
+  };
+
   return (
-    <div className="select-none text-xs">
+    <div
+      role="treeitem"
+      aria-selected={isSelected}
+      aria-expanded={hasChildren ? isExpanded : undefined}
+      aria-level={level + 1}
+      className="select-none text-xs"
+    >
       <div
+        tabIndex={0}
         draggable={!isRenaming}
         onDragStart={(e) => onDragStart(e, node.id)}
         onDragOver={(e) => onDragOver(e, node.id)}
         onDrop={(e) => onDrop(e, node.id)}
         onClick={() => onSelect(node.id)}
+        onKeyDown={handleRowKeyDown}
         onDoubleClick={() => setIsRenaming(true)}
         style={{ paddingLeft: `${level * 14 + 6}px` }}
         className={`group flex items-center justify-between py-1.5 pr-2 rounded-md cursor-pointer transition-colors ${
@@ -122,12 +158,13 @@ export const ManuscriptTreeNode: React.FC<ManuscriptTreeNodeProps> = ({
                 e.stopPropagation();
                 setIsExpanded(!isExpanded);
               }}
+              aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${node.title}`}
               className="p-0.5 rounded hover:bg-[var(--paper-desk)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
             >
               {isExpanded ? (
-                <ChevronDown className="w-3.5 h-3.5" />
+                <ChevronDown aria-hidden="true" className="w-3.5 h-3.5" />
               ) : (
-                <ChevronRight className="w-3.5 h-3.5" />
+                <ChevronRight aria-hidden="true" className="w-3.5 h-3.5" />
               )}
             </button>
           ) : (
@@ -169,15 +206,21 @@ export const ManuscriptTreeNode: React.FC<ManuscriptTreeNodeProps> = ({
                 e.stopPropagation();
                 setShowMenu(!showMenu);
               }}
-              className="p-1 rounded opacity-0 group-hover:opacity-100 hover:bg-[var(--paper-desk)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-opacity"
+              aria-label={`Actions for ${node.title}`}
+              aria-haspopup="menu"
+              aria-expanded={showMenu}
+              className="p-1 rounded opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus:opacity-100 hover:bg-[var(--paper-desk)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-opacity"
               title="More options"
             >
-              <MoreHorizontal className="w-3.5 h-3.5" />
+              <MoreHorizontal aria-hidden="true" className="w-3.5 h-3.5" />
             </button>
 
             {/* Dropdown Menu */}
             {showMenu && (
-              <div className="absolute right-0 top-6 z-30 w-44 bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-lg shadow-lg py-1 text-xs animate-in fade-in zoom-in-95 duration-100">
+              <div
+                role="menu"
+                className="absolute right-0 top-6 z-30 w-44 bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-lg shadow-lg py-1 text-xs animate-in fade-in zoom-in-95 duration-100"
+              >
                 {node.node_type === 'part' && (
                   <button
                     type="button"
@@ -230,9 +273,38 @@ export const ManuscriptTreeNode: React.FC<ManuscriptTreeNodeProps> = ({
                   }}
                   className="w-full text-left px-3 py-1.5 hover:bg-[var(--paper-desk)] text-[var(--ink-primary)] flex items-center space-x-2"
                 >
-                  <Copy className="w-3.5 h-3.5" />
+                  <Copy aria-hidden="true" className="w-3.5 h-3.5" />
                   <span>Duplicate</span>
                 </button>
+
+                {onMoveOrder && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setShowMenu(false);
+                        onMoveOrder(node.id, 'up');
+                      }}
+                      className="w-full text-left px-3 py-1.5 hover:bg-[var(--paper-desk)] text-[var(--ink-primary)] flex items-center space-x-2"
+                    >
+                      <ArrowUp aria-hidden="true" className="w-3.5 h-3.5" />
+                      <span>Move Up (Alt+↑)</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setShowMenu(false);
+                        onMoveOrder(node.id, 'down');
+                      }}
+                      className="w-full text-left px-3 py-1.5 hover:bg-[var(--paper-desk)] text-[var(--ink-primary)] flex items-center space-x-2"
+                    >
+                      <ArrowDown aria-hidden="true" className="w-3.5 h-3.5" />
+                      <span>Move Down (Alt+↓)</span>
+                    </button>
+                  </>
+                )}
 
                 <div className="border-t border-[var(--paper-border-subtle)] my-1" />
 
@@ -258,7 +330,7 @@ export const ManuscriptTreeNode: React.FC<ManuscriptTreeNodeProps> = ({
 
       {/* Children */}
       {hasChildren && isExpanded && (
-        <div className="space-y-0.5 mt-0.5">
+        <div role="group" className="space-y-0.5 mt-0.5">
           {children.map((child) => (
             <ManuscriptTreeNode
               key={child.node.id}
@@ -269,6 +341,7 @@ export const ManuscriptTreeNode: React.FC<ManuscriptTreeNodeProps> = ({
               onDragStart={onDragStart}
               onDragOver={onDragOver}
               onDrop={onDrop}
+              onMoveOrder={onMoveOrder}
             />
           ))}
         </div>

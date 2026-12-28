@@ -60,14 +60,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
   ];
 
   return (
-    <aside className="w-56 border-r border-[var(--paper-border)] bg-[var(--paper-desk)] flex flex-col justify-between select-none shrink-0 transition-colors">
+    <aside
+      aria-label="Workspace sidebar"
+      className="w-56 border-r border-[var(--paper-border)] bg-[var(--paper-desk)] flex flex-col justify-between select-none shrink-0 transition-colors"
+    >
       {/* Top Nav Items */}
       <div className="p-2.5 space-y-1 overflow-y-auto">
         <div className="px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-widest text-[var(--ink-muted)] truncate">
           {currentProject?.title || 'No Project'}
         </div>
 
-        <nav className="space-y-0.5">
+        <nav aria-label="Primary navigation" className="space-y-0.5">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
@@ -75,6 +78,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <button
                 key={item.id}
                 onClick={() => onSelectTab(item.id as ActiveNavTab)}
+                aria-current={isActive ? 'page' : undefined}
                 className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-[13px] transition-colors ${
                   isActive
                     ? 'bg-[var(--paper-surface)] text-[var(--ink-primary)] font-medium border border-[var(--paper-border)]'
@@ -83,6 +87,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               >
                 <div className="flex items-center space-x-2.5 min-w-0">
                   <Icon
+                    aria-hidden="true"
                     className={`w-3.5 h-3.5 shrink-0 ${
                       isActive ? 'text-[var(--amber-accent)]' : 'text-[var(--ink-muted)]'
                     }`}
@@ -101,39 +106,41 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Bottom Nav Items */}
-      <div className="p-2.5 border-t border-[var(--paper-border)] space-y-0.5">
+      <nav aria-label="Workspace utilities" className="p-2.5 border-t border-[var(--paper-border)] space-y-0.5">
         <button
           onClick={onOpenProjects}
           className="w-full flex items-center space-x-2.5 px-2.5 py-1.5 rounded-md text-[13px] text-[var(--ink-secondary)] hover:bg-[var(--paper-desk-hover)] hover:text-[var(--ink-primary)] transition-colors"
         >
-          <FolderOpen className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
+          <FolderOpen aria-hidden="true" className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
           <span>All Projects</span>
         </button>
 
         <button
           onClick={() => onSelectTab('trash')}
+          aria-current={activeTab === 'trash' ? 'page' : undefined}
           className={`w-full flex items-center space-x-2.5 px-2.5 py-1.5 rounded-md text-[13px] transition-colors ${
             activeTab === 'trash'
               ? 'bg-[var(--paper-surface)] text-[var(--ink-primary)] font-medium border border-[var(--paper-border)]'
               : 'text-[var(--ink-secondary)] hover:bg-[var(--paper-desk-hover)] hover:text-[var(--ink-primary)] border border-transparent'
           }`}
         >
-          <Trash2 className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
+          <Trash2 aria-hidden="true" className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
           <span>Trash</span>
         </button>
 
         <button
           onClick={() => onSelectTab('settings')}
+          aria-current={activeTab === 'settings' ? 'page' : undefined}
           className={`w-full flex items-center space-x-2.5 px-2.5 py-1.5 rounded-md text-[13px] transition-colors ${
             activeTab === 'settings'
               ? 'bg-[var(--paper-surface)] text-[var(--ink-primary)] font-medium border border-[var(--paper-border)]'
               : 'text-[var(--ink-secondary)] hover:bg-[var(--paper-desk-hover)] hover:text-[var(--ink-primary)] border border-transparent'
           }`}
         >
-          <Settings className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
+          <Settings aria-hidden="true" className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
           <span>Preferences</span>
         </button>
-      </div>
+      </nav>
     </aside>
   );
 };

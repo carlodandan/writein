@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { X, Plus, BookOpen, Trash2, Target, Check } from 'lucide-react';
 import { useProject } from '../../context/ProjectContext';
+import { useAccessibleDialog } from '../../hooks/useAccessibleDialog';
 
 interface ProjectListModalProps {
   isOpen: boolean;
@@ -15,6 +16,7 @@ export const ProjectListModal: React.FC<ProjectListModalProps> = ({
 }) => {
   const { projects, currentProject, selectProject, deleteProject } = useProject();
   const [projectToDelete, setProjectToDelete] = useState<string | null>(null);
+  const { dialogProps, titleId } = useAccessibleDialog({ isOpen, onClose });
 
   if (!isOpen) return null;
 
@@ -35,11 +37,14 @@ export const ProjectListModal: React.FC<ProjectListModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
-      <div className="w-full max-w-2xl bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 flex flex-col max-h-[85vh]">
+      <div
+        {...dialogProps}
+        className="w-full max-w-2xl bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 flex flex-col max-h-[85vh] focus:outline-hidden"
+      >
         {/* Header */}
         <div className="px-6 py-4 border-b border-[var(--paper-border)] flex items-center justify-between bg-[var(--paper-desk)]">
           <div>
-            <h2 className="font-serif-novel text-lg font-semibold text-[var(--ink-primary)]">
+            <h2 id={titleId} className="font-serif-novel text-lg font-semibold text-[var(--ink-primary)]">
               Your Writing Projects
             </h2>
             <p className="text-xs text-[var(--ink-muted)]">
@@ -47,10 +52,12 @@ export const ProjectListModal: React.FC<ProjectListModalProps> = ({
             </p>
           </div>
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Close dialog"
             className="p-1 rounded-md text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--paper-desk-hover)] transition-colors"
           >
-            <X className="w-5 h-5" />
+            <X aria-hidden="true" className="w-5 h-5" />
           </button>
         </div>
 

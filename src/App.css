@@ -35,6 +35,41 @@
     --amber-soft-border: #2C4969;
   }
 
+  /* User-selectable High-Contrast Mode (WCAG AAA contrast for Light & Dark) */
+  .high-contrast {
+    --paper-bg: #FFFFFF;
+    --paper-surface: #FFFFFF;
+    --paper-desk: #F2F4F7;
+    --paper-desk-hover: #E2E7EE;
+    --paper-border: #49525C;
+    --paper-border-subtle: #737D88;
+    --ink-primary: #000000;
+    --ink-secondary: #181C20;
+    --ink-muted: #343C44;
+    --ink-faint: #525B66;
+    --amber-accent: #142B44;
+    --amber-accent-hover: #0B1B2D;
+    --amber-soft: #DCE8F5;
+    --amber-soft-border: #142B44;
+  }
+
+  .dark.high-contrast {
+    --paper-bg: #000000;
+    --paper-surface: #0A0C0F;
+    --paper-desk: #000000;
+    --paper-desk-hover: #1A1F26;
+    --paper-border: #9AA5B1;
+    --paper-border-subtle: #6E7885;
+    --ink-primary: #FFFFFF;
+    --ink-secondary: #EEF2F6;
+    --ink-muted: #CBD2D9;
+    --ink-faint: #9AA5B1;
+    --amber-accent: #7EB0E6;
+    --amber-accent-hover: #9BC4F0;
+    --amber-soft: #10253B;
+    --amber-soft-border: #7EB0E6;
+  }
+
   body {
     background-color: var(--paper-bg);
     color: var(--ink-primary);
@@ -53,6 +88,59 @@
   select:not(:disabled) {
     cursor: pointer;
   }
+
+  /* Accessible keyboard focus indicator (hidden for mouse clicks) */
+  :focus-visible {
+    outline: 2px solid var(--amber-accent);
+    outline-offset: 2px;
+  }
+
+  /* Respect OS high-contrast preference */
+  @media (prefers-contrast: more) {
+    :root {
+      --paper-border: #8B95A1;
+      --paper-border-subtle: #A7B0BA;
+      --ink-muted: #49525C;
+    }
+
+    .dark {
+      --paper-border: #6B7582;
+      --paper-border-subtle: #535C68;
+      --ink-muted: #C1C8D1;
+    }
+  }
+
+  /* Respect OS reduced-motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Visually hidden until focused via keyboard Tab */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: var(--amber-accent);
+  color: #ffffff;
+  border-radius: 0.375rem;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.5rem;
 }
 
 .font-serif-novel {
@@ -61,6 +149,112 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Dyslexia-Friendly Reading Mode: open humanist letterforms, wider tracking & word spacing, left-aligned */
+.dyslexia-friendly,
+.dyslexia-friendly .ProseMirror {
+  font-family: "Atkinson Hyperlegible", "Verdana", "Tahoma", "Segoe UI", sans-serif !important;
+  letter-spacing: 0.04em;
+  word-spacing: 0.12em;
+  line-height: 1.9 !important;
+  text-align: left !important;
+}
+
+/* TipTap / ProseMirror prose typography & configurable paragraph spacing */
+.ProseMirror {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: var(--ink-primary);
+}
+
+.ProseMirror p {
+  text-indent: 2em;
+}
+
+.ProseMirror blockquote p,
+.ProseMirror li p,
+.ProseMirror p[style*="text-align: center"],
+.ProseMirror p[style*="text-align: right"],
+.ProseMirror p.is-editor-empty:first-child {
+  text-indent: 0;
+}
+
+.editor-spacing-normal .ProseMirror p {
+  margin-top: 0;
+  margin-bottom: 0.9em;
+}
+
+.editor-spacing-wide .ProseMirror p {
+  margin-top: 0;
+  margin-bottom: 1.75em;
+}
+
+.ProseMirror p:last-child {
+  margin-bottom: 0;
+}
+
+.ProseMirror h1 {
+  font-size: 1.75em;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 1.25em;
+  margin-bottom: 0.5em;
+}
+
+.ProseMirror h2 {
+  font-size: 1.4em;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 1.1em;
+  margin-bottom: 0.45em;
+}
+
+.ProseMirror h3 {
+  font-size: 1.15em;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 1em;
+  margin-bottom: 0.4em;
+}
+
+.ProseMirror blockquote {
+  border-left: 3px solid var(--amber-accent);
+  padding-left: 1em;
+  margin: 1em 0;
+  color: var(--ink-secondary);
+  font-style: italic;
+}
+
+.ProseMirror ul {
+  list-style-type: disc;
+  padding-left: 1.5em;
+  margin: 0.75em 0;
+}
+
+.ProseMirror ol {
+  list-style-type: decimal;
+  padding-left: 1.5em;
+  margin: 0.75em 0;
+}
+
+.ProseMirror li {
+  margin-bottom: 0.3em;
+}
+
+.ProseMirror hr {
+  border: none;
+  border-top: 1px solid var(--paper-border);
+  margin: 1.5em 0;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--ink-faint);
+  pointer-events: none;
+  height: 0;
 }
 
 /* Custom subtle scrollbar for desk theme */

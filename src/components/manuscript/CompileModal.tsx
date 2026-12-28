@@ -17,6 +17,7 @@ import { useManuscript } from '../../context/ManuscriptContext';
 import { exportService } from '../../services/exportService';
 import { manuscriptService } from '../../services/manuscriptService';
 import { compileManuscriptDocxBase64 } from '../../utils/docxCompiler';
+import { useAccessibleDialog } from '../../hooks/useAccessibleDialog';
 import type {
   CompileOptions,
   CompileResult,
@@ -45,6 +46,7 @@ export const CompileModal: React.FC<CompileModalProps> = ({ isOpen, onClose }) =
   const [compileResult, setCompileResult] = useState<CompileResult | null>(null);
   const [isExportingBible, setIsExportingBible] = useState(false);
   const [exportStatus, setExportStatus] = useState<{ path?: string | null; message: string; isError?: boolean } | null>(null);
+  const { dialogProps, titleId } = useAccessibleDialog({ isOpen, onClose });
 
   useEffect(() => {
     if (isOpen && currentProject) {
@@ -202,12 +204,15 @@ export const CompileModal: React.FC<CompileModalProps> = ({ isOpen, onClose }) =
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-in fade-in">
-      <div className="bg-[var(--paper-surface)] border border-[var(--paper-border)] w-full max-w-4xl h-[85vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div
+        {...dialogProps}
+        className="bg-[var(--paper-surface)] border border-[var(--paper-border)] w-full max-w-4xl h-[85vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden focus:outline-hidden"
+      >
         {/* Header */}
         <div className="h-14 border-b border-[var(--paper-border)] px-6 flex items-center justify-between">
           <div className="flex items-center space-x-2.5">
-            <BookDown className="w-5 h-5 text-[var(--amber-accent)]" />
-            <h2 className="font-serif-novel text-lg font-bold text-[var(--ink-primary)]">
+            <BookDown aria-hidden="true" className="w-5 h-5 text-[var(--amber-accent)]" />
+            <h2 id={titleId} className="font-serif-novel text-lg font-bold text-[var(--ink-primary)]">
               Compile & Export Manuscript
             </h2>
           </div>

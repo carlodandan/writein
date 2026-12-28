@@ -112,7 +112,7 @@ export const SettingsView: React.FC<{
   onOpenBackupModal,
   onOpenChangelog,
 }) => {
-  const { theme, setTheme } = useTheme();
+  const { theme, setTheme, highContrast, setHighContrast } = useTheme();
 
   return (
     <div className="p-8 max-w-3xl mx-auto w-full space-y-6 animate-in fade-in duration-150">
@@ -156,9 +156,9 @@ export const SettingsView: React.FC<{
         </div>
 
         {/* Appearance */}
-        <div className="bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-lg p-5 space-y-4">
+        <div className="bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-lg p-5 space-y-5">
           <h3 className="font-serif-novel text-base font-semibold text-[var(--ink-primary)]">
-            Appearance
+            Appearance &amp; Accessibility
           </h3>
           <div>
             <label className="block text-xs font-medium text-[var(--ink-secondary)] mb-2">
@@ -168,6 +168,8 @@ export const SettingsView: React.FC<{
               {(['light', 'dark', 'system'] as const).map((mode) => (
                 <button
                   key={mode}
+                  type="button"
+                  aria-pressed={theme === mode}
                   onClick={() => setTheme(mode)}
                   className={`px-3.5 py-1.5 rounded text-xs capitalize font-medium transition-colors ${
                     theme === mode
@@ -179,6 +181,36 @@ export const SettingsView: React.FC<{
                 </button>
               ))}
             </div>
+          </div>
+
+          <div className="pt-4 border-t border-[var(--paper-border-subtle)] flex items-center justify-between gap-4">
+            <div>
+              <div className="text-xs font-medium text-[var(--ink-primary)]">
+                High-Contrast Mode
+              </div>
+              <p className="text-xs text-[var(--ink-muted)] mt-0.5">
+                Boosts text, border, and accent contrast to WCAG AAA levels in both Light and Dark themes.
+              </p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={highContrast}
+              aria-label="High-Contrast Mode"
+              onClick={() => setHighContrast(!highContrast)}
+              className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors ${
+                highContrast
+                  ? 'bg-[var(--amber-accent)] border-[var(--amber-accent)]'
+                  : 'bg-[var(--paper-desk)] border-[var(--paper-border)]'
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className={`inline-block h-3.5 w-3.5 rounded-full bg-white shadow-xs transition-transform ${
+                  highContrast ? 'translate-x-4.5' : 'translate-x-0.5'
+                }`}
+              />
+            </button>
           </div>
         </div>
 

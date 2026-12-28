@@ -62,8 +62,14 @@ export const EditorStatus: React.FC<EditorStatusProps> = ({
 
   return (
     <div className="h-7 border-t border-[var(--paper-border)] bg-[var(--paper-surface)] flex items-center justify-between px-4 text-[11px] text-[var(--ink-muted)] font-mono tabular-nums select-none shrink-0 transition-colors">
-      {/* Left: Save state */}
-      <div>{renderSaveState()}</div>
+      {/* Left: Save state announced to assistive technology */}
+      <div
+        role={saveStatus === 'error' ? 'alert' : 'status'}
+        aria-live={saveStatus === 'error' ? 'assertive' : 'polite'}
+        aria-atomic="true"
+      >
+        {renderSaveState()}
+      </div>
 
       {/* Right: Metrics */}
       <div className="flex items-center space-x-2.5">
