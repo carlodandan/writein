@@ -84,6 +84,35 @@ export const ManuscriptTree: React.FC = () => {
     }
   };
 
+  const handleMoveOrder = async (id: string, direction: 'up' | 'down') => {
+    const targetNode = nodes.find((n) => n.id === id);
+    if (!targetNode) return;
+
+    const siblings = nodes
+      .filter((n) => n.parent_id === targetNode.parent_id)
+      .sort((a, b) => a.sort_order - b.sort_order);
+
+    const currentIndex = siblings.findIndex((n) => n.id === id);
+    const nextIndex = direction === 'up' ? currentIndex - 1 : currentIndex + 1;
+    if (currentIndex < 0 || nextIndex < 0 || nextIndex >= siblings.length) return;
+
+    const reordered = [...siblings];
+    const [moved] = reordered.splice(currentIndex, 1);
+    reordered.splice(nextIndex, 0, moved);
+
+    const items = reordered.map((item, idx) => ({
+      id: item.id,
+      parent_id: targetNode.parent_id,
+      sort_order: idx + 1,
+    }));
+
+    try {
+      await reorderNodes(items);
+    } catch (err) {
+      console.warn('Failed to reorder node via keyboard/menu:', err);
+    }
+  };
+
   const handleCreatePart = async () => {
     try {
       const newPart = await createNode('part');
@@ -195,19 +224,22 @@ export const ManuscriptTree: React.FC = () => {
       </div>
 
       {/* Nodes Tree List */}
-      <div className="flex-1 overflow-y-auto p-2 space-y-0.5">
+      <div
+        role="tree"
+        aria-label="Manuscript hierarchy"
+        className="flex-1 overflow-y-auto p-2 space-y-0.5"
+      >
         {nodes.length === 0 ? (
           <div className="text-center py-12 px-4 space-y-3">
-            <Book className="w-8 h-8 mx-auto text-[var(--ink-muted)] opacity-40" />
             <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
               No chapters yet. Start writing your manuscript by creating your first chapter.
             </p>
             <button
               type="button"
               onClick={handleCreateChapter}
-              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--amber-accent)] hover:bg-[var(--amber-accent-hover)] text-white shadow-xs transition-colors flex items-center space-x-1 mx-auto"
+              className="px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--amber-accent)] hover:bg-[var(--amber-accent-hover)] text-white transition-colors flex items-center space-x-1 mx-auto"
             >
-              <Plus className="w-3.5 h-3.5" />
+              <Plus aria-hidden="true" className="w-3.5 h-3.5" />
               <span>New Chapter</span>
             </button>
           </div>
@@ -222,6 +254,7 @@ export const ManuscriptTree: React.FC = () => {
               onDragStart={handleDragStart}
               onDragOver={handleDragOver}
               onDrop={handleDrop}
+              onMoveOrder={handleMoveOrder}
             />
           ))
         )}

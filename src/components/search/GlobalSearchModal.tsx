@@ -78,6 +78,7 @@ const ENTITY_CONFIG: Record<
 };
 
 import { highlightMatch } from '../../utils/textHighlight';
+import { useAccessibleDialog } from '../../hooks/useAccessibleDialog';
 
 export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
   isOpen,
@@ -92,6 +93,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
   const [typeFilter, setTypeFilter] = useState<string>('all');
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const { dialogProps } = useAccessibleDialog({ isOpen, onClose, initialFocusRef: inputRef });
 
   // Focus input on open
   useEffect(() => {
@@ -199,23 +201,29 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 bg-black/50 backdrop-blur-xs p-4 animate-in fade-in duration-150">
       <div
-        className="w-full max-w-2xl bg-[var(--paper-surface)] rounded-xl shadow-2xl border border-[var(--paper-border)] overflow-hidden flex flex-col max-h-[80vh]"
+        {...dialogProps}
+        aria-label="Global Project Search"
+        aria-labelledby={undefined}
+        className="w-full max-w-2xl bg-[var(--paper-surface)] rounded-xl shadow-2xl border border-[var(--paper-border)] overflow-hidden flex flex-col max-h-[80vh] focus:outline-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Header */}
         <div className="flex items-center px-4 py-3 border-b border-[var(--paper-border)] bg-[var(--paper-desk)]">
-          <Search className="w-5 h-5 text-[var(--ink-muted)] shrink-0 mr-3" />
+          <Search aria-hidden="true" className="w-5 h-5 text-[var(--ink-muted)] shrink-0 mr-3" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            aria-label="Search chapters, characters, locations, lore, timeline, and notes"
             placeholder="Search chapters, characters, locations, lore, timeline, notes..."
             className="flex-1 bg-transparent border-none text-base text-[var(--ink-primary)] placeholder-[var(--ink-muted)] focus:outline-hidden"
           />
           {query && (
             <button
+              type="button"
               onClick={() => setQuery('')}
+              aria-label="Clear search query"
               className="p-1 text-[var(--ink-muted)] hover:text-[var(--ink-primary)] rounded-md mr-2"
             >
               <X className="w-4 h-4" />

@@ -48,6 +48,7 @@ export const CharacterRelationshipMap: React.FC<CharacterRelationshipMapProps> =
   const [panStart, setPanStart] = useState({ x: 0, y: 0 });
   const [draggingNodeId, setDraggingNodeId] = useState<string | null>(null);
   const [hoveredRelId, setHoveredRelId] = useState<string | null>(null);
+  const [viewMode, setViewMode] = useState<'canvas' | 'list'>('canvas');
 
   // Drag tracking to distinguish pure click from drag
   const dragStartPosRef = useRef<{ x: number; y: number } | null>(null);
@@ -185,6 +186,33 @@ export const CharacterRelationshipMap: React.FC<CharacterRelationshipMapProps> =
     persistPositions(freshLayout);
     setZoom(1);
     setPan({ x: 0, y: 0 });
+  };
+
+  // Keyboard nudging & profile open for SVG character nodes
+  const handleNodeKeyDown = (e: React.KeyboardEvent, char: Character) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onSelectCharacter(char);
+      return;
+    }
+
+    const step = e.shiftKey ? 40 : 16;
+    let dx = 0;
+    let dy = 0;
+    if (e.key === 'ArrowLeft') dx = -step;
+    else if (e.key === 'ArrowRight') dx = step;
+    else if (e.key === 'ArrowUp') dy = -step;
+    else if (e.key === 'ArrowDown') dy = step;
+    else return;
+
+    e.preventDefault();
+    setNodes((prev) => {
+      const next = prev.map((n) =>
+        n.id === char.id ? { ...n, x: Math.round(n.x + dx), y: Math.round(n.y + dy) } : n
+      );
+      persistPositions(next);
+      return next;
+    });
   };
 
   // Node mouse down
@@ -391,8 +419,13 @@ export const CharacterRelationshipMap: React.FC<CharacterRelationshipMapProps> =
   return (
     <div className="flex-1 flex flex-col h-full overflow-hidden bg-[var(--paper-bg)] relative select-none">
       {/* Map Control Toolbar */}
-      <div className="absolute top-4 left-4 z-10 flex items-center space-x-1.5 bg-[var(--paper-surface)]/95 backdrop-blur-md border border-[var(--paper-border)] p-1.5 rounded-xl shadow-md">
+      <div
+        role="toolbar"
+        aria-label="Relationship map controls"
+        className="absolute top-4 left-4 z-10 flex items-center space-x-1.5 bg-[var(--paper-surface)]/95 backdrop-blur-md border border-[var(--paper-border)] p-1.5 rounded-lg shadow-sm"
+      >
         <button
+          type="button"
           onClick={onOpenNewRelationshipModal}
           className="px-3 py-1.5 rounded-md bg-[var(--amber-accent)] hover:bg-[var(--amber-accent-hover)] text-white text-xs font-medium transition-colors mr-1"
         >
@@ -402,52 +435,172 @@ export const CharacterRelationshipMap: React.FC<CharacterRelationshipMapProps> =
         <div className="h-4 w-px bg-[var(--paper-border)]" />
 
         <button
-          onClick={() => handleZoomChange(0.15)}
-          title="Zoom In"
-          className="p-1.5 rounded-lg text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--paper-desk)] transition-colors"
+          type="button"
+          onClick={() => setViewMode(viewMode === 'canvas' ? 'list' : 'canvas')}
+          aria-pressed={viewMode === 'list'}
+          className="px-2.5 py-1.5 rounded-md text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--paper-desk)] transition-colors"
+          title="Switch between visual canvas and accessible relationship table"
         >
-          <ZoomIn className="w-4 h-4" />
+          {viewMode === 'canvas' ? 'List View' : 'Canvas View'}
         </button>
 
-        <span
-          onClick={() => {
-            const rect = containerRef.current?.getBoundingClientRect();
-            zoomAroundPoint(1, rect ? rect.width / 2 : 450, rect ? rect.height / 2 : 300);
-          }}
-          title="Click to reset zoom to 100%"
-          className="px-1.5 text-[11px] font-mono font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] cursor-pointer"
-        >
-          {Math.round(zoom * 100)}%
-        </span>
+        {viewMode === 'canvas' && (
+          <>
+            <div className="h-4 w-px bg-[var(--paper-border)]" />
 
-        <button
-          onClick={() => handleZoomChange(-0.15)}
-          title="Zoom Out"
-          className="p-1.5 rounded-lg text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--paper-desk)] transition-colors"
-        >
-          <ZoomOut className="w-4 h-4" />
-        </button>
+            <button
+              type="button"
+              onClick={() => handleZoomChange(0.15)}
+              title="Zoom In"
+              aria-label="Zoom In"
+              className="p-1.5 rounded-md text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--paper-desk)] transition-colors"
+            >
+              <ZoomIn aria-hidden="true" className="w-4 h-4" />
+            </button>
 
-        <div className="h-4 w-px bg-[var(--paper-border)]" />
+            <button
+              type="button"
+              onClick={() => {
+                const rect = containerRef.current?.getBoundingClientRect();
+                zoomAroundPoint(1, rect ? rect.width / 2 : 450, rect ? rect.height / 2 : 300);
+              }}
+              title="Click to reset zoom to 100%"
+              aria-label={`Reset zoom, currently ${Math.round(zoom * 100)} percent`}
+              className="px-1.5 py-1 rounded text-[11px] font-mono tabular-nums font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--paper-desk)] cursor-pointer"
+            >
+              {Math.round(zoom * 100)}%
+            </button>
 
-        <button
-          onClick={handleFitView}
-          title="Fit All Characters to Screen"
-          className="p-1.5 rounded-lg text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--paper-desk)] transition-colors"
-        >
-          <Maximize2 className="w-4 h-4" />
-        </button>
+            <button
+              type="button"
+              onClick={() => handleZoomChange(-0.15)}
+              title="Zoom Out"
+              aria-label="Zoom Out"
+              className="p-1.5 rounded-md text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--paper-desk)] transition-colors"
+            >
+              <ZoomOut aria-hidden="true" className="w-4 h-4" />
+            </button>
 
-        <button
-          onClick={handleResetLayout}
-          title="Rearrange in Circle & Center View"
-          className="p-1.5 rounded-lg text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--paper-desk)] transition-colors"
-        >
-          <RotateCcw className="w-4 h-4" />
-        </button>
+            <div className="h-4 w-px bg-[var(--paper-border)]" />
+
+            <button
+              type="button"
+              onClick={handleFitView}
+              title="Fit All Characters to Screen"
+              aria-label="Fit All Characters to Screen"
+              className="p-1.5 rounded-md text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--paper-desk)] transition-colors"
+            >
+              <Maximize2 aria-hidden="true" className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={handleResetLayout}
+              title="Rearrange in Circle & Center View"
+              aria-label="Reset Layout and Center View"
+              className="p-1.5 rounded-md text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--paper-desk)] transition-colors"
+            >
+              <RotateCcw aria-hidden="true" className="w-4 h-4" />
+            </button>
+          </>
+        )}
       </div>
 
-      {/* Instructions & Legend */}
+      {viewMode === 'list' ? (
+        <div className="flex-1 overflow-y-auto pt-20 px-6 pb-8 select-text">
+          <div className="max-w-4xl mx-auto space-y-6">
+            <div className="bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-lg overflow-hidden">
+              <div className="px-5 py-3.5 border-b border-[var(--paper-border)] flex items-center justify-between">
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                  Character Relationships ({relationships.length})
+                </h2>
+              </div>
+
+              {relationships.length === 0 ? (
+                <p className="p-6 text-xs text-[var(--ink-muted)] text-center">
+                  No character relationships linked yet. Use &quot;+ Link Characters&quot; to connect characters.
+                </p>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-[var(--paper-desk)] border-b border-[var(--paper-border)] text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+                      <tr>
+                        <th className="px-5 py-2.5">Character A</th>
+                        <th className="px-4 py-2.5">Relationship</th>
+                        <th className="px-4 py-2.5">Character B</th>
+                        <th className="px-4 py-2.5">Notes</th>
+                        <th className="px-5 py-2.5 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--paper-border-subtle)]">
+                      {relationships.map((rel) => {
+                        const charA = characters.find((c) => c.id === rel.character_a_id);
+                        const charB = characters.find((c) => c.id === rel.character_b_id);
+                        return (
+                          <tr key={rel.id} className="hover:bg-[var(--paper-desk-hover)]">
+                            <td className="px-5 py-2.5 font-medium text-[var(--ink-primary)]">
+                              {charA ? (
+                                <button
+                                  type="button"
+                                  onClick={() => onSelectCharacter(charA)}
+                                  className="hover:text-[var(--amber-accent)] hover:underline text-left"
+                                >
+                                  {rel.character_a_name}
+                                </button>
+                              ) : (
+                                rel.character_a_name
+                              )}
+                            </td>
+                            <td className="px-4 py-2.5">
+                              <span className="px-2 py-0.5 rounded bg-[var(--amber-soft)] border border-[var(--amber-soft-border)] text-[var(--amber-accent)] font-mono text-[11px]">
+                                {rel.relation_type}
+                              </span>
+                            </td>
+                            <td className="px-4 py-2.5 font-medium text-[var(--ink-primary)]">
+                              {charB ? (
+                                <button
+                                  type="button"
+                                  onClick={() => onSelectCharacter(charB)}
+                                  className="hover:text-[var(--amber-accent)] hover:underline text-left"
+                                >
+                                  {rel.character_b_name}
+                                </button>
+                              ) : (
+                                rel.character_b_name
+                              )}
+                            </td>
+                            <td className="px-4 py-2.5 text-[var(--ink-secondary)] max-w-xs truncate">
+                              {rel.description || '—'}
+                            </td>
+                            <td className="px-5 py-2.5 text-right space-x-2 whitespace-nowrap">
+                              <button
+                                type="button"
+                                onClick={() => onEditRelationship(rel)}
+                                className="text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--amber-accent)]"
+                              >
+                                Edit
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => onDeleteRelationship(rel)}
+                                className="text-xs font-medium text-red-600 dark:text-red-400 hover:underline"
+                              >
+                                Delete
+                              </button>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      ) : (
+        <>
+          {/* Instructions & Legend */}
       <div className="absolute bottom-4 left-4 z-10 bg-[var(--paper-surface)]/95 backdrop-blur-md border border-[var(--paper-border)] px-3 py-2 rounded-xl text-[11px] text-[var(--ink-muted)] shadow-xs flex items-center space-x-4">
         <span className="flex items-center space-x-1.5">
           <Move className="w-3.5 h-3.5 text-[var(--amber-accent)]" />
@@ -538,10 +691,22 @@ export const CharacterRelationshipMap: React.FC<CharacterRelationshipMapProps> =
 
                     {/* Midpoint Label Pill */}
                     <g
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`Relationship: ${rel.character_a_name} and ${rel.character_b_name}, ${rel.relation_type}. Press Enter to edit or Delete to remove.`}
                       transform={`translate(${midX}, ${midY})`}
                       onClick={(e) => {
                         e.stopPropagation();
                         onEditRelationship(rel);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          onEditRelationship(rel);
+                        } else if (e.key === 'Delete' || e.key === 'Backspace') {
+                          e.preventDefault();
+                          onDeleteRelationship(rel);
+                        }
                       }}
                       onContextMenu={(e) => {
                         e.preventDefault();
@@ -598,8 +763,12 @@ export const CharacterRelationshipMap: React.FC<CharacterRelationshipMapProps> =
                 return (
                   <g
                     key={node.id}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`${char.name}, ${char.role}. Press Enter to view profile, or arrow keys to move.`}
                     transform={`translate(${node.x}, ${node.y})`}
                     onMouseDown={(e) => handleNodeMouseDown(e, node.id)}
+                    onKeyDown={(e) => handleNodeKeyDown(e, char)}
                     onClick={(e) => {
                       e.stopPropagation();
                       // Only trigger character dossier if not dragging
@@ -674,6 +843,8 @@ export const CharacterRelationshipMap: React.FC<CharacterRelationshipMapProps> =
           </g>
         </svg>
       </div>
+        </>
+      )}
     </div>
   );
 };
