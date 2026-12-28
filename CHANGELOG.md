@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [4.4.0] - 2026-12-28
+
+### Added
+- **WCAG Accessibility Suite (Phases 1–3)**:
+  - **Foundation**: Global `:focus-visible` keyboard focus rings, `"Skip to main content"` navigation link, semantic ARIA landmarks (`header`, `nav`, `main`, `aside`, `footer`), `role="toolbar"` with `aria-label` and `aria-pressed` states in `EditorToolbar`, `aria-live` autosave/error announcements in `EditorStatus`, and OS `prefers-reduced-motion` / `prefers-contrast` support.
+  - **Keyboard & Screen Reader Parity**: Reusable `useAccessibleDialog` hook (focus trapping, `Escape` dismissal, trigger focus restoration) wired into `CreateProjectModal`, `ProjectListModal`, `GlobalSearchModal`, `CompileModal`, and `EditorPreferencesPanel`; ARIA tree navigation (`Enter`/`Space`/`Arrow`/`F2`) and keyboard/menu reordering (`Alt+↑`/`Alt+↓`) in `ManuscriptTree`; and keyboard node nudging plus an accessible **List View** table toggle in `CharacterRelationshipMap`.
+  - **Writer Accessibility Preferences**: WCAG AAA **High-Contrast Mode** (Light & Dark) in `SettingsView`, **Dyslexia-Friendly Reading Mode** (humanist typeface, wider letter & word spacing, left-aligned prose) in `EditorPreferencesPanel`, and offline **Read-Aloud Proofreading** powered by the Web Speech API (`useReadAloud`).
+- **Always-On First-Line Paragraph Indentation**: Enforced standard novel first-line indentation (`text-indent: 2em`) across the manuscript editor (`.ProseMirror p`) and compiled HTML exports, matching `.docx` compilation while exempting blockquotes, list items, centered/right-aligned text, and placeholders.
+- **Microsoft Store & MSIX Packaging**: Added MSIX packaging support via `winapp` CLI (`Package.appxmanifest`, Store `Assets/`, `pnpm pack:msix`) and `PRIVACY.md`.
+- **Brand Documentation (`docs/BRAND.md`)**: Documented official `#233D59` color tokens, WCAG contrast ratios, typography, UI principles, and visual assets.
+- **Website Multi-Platform Downloads & Authentic Simulator**: Added Microsoft Store deep link (`ms-windows-store://`) and Web Store option alongside macOS & Linux Alpha/Beta one-click downloads, rebuilt `InteractiveDeskDemo` to mirror the real desktop UI (including interactive SVG relationship web and live compiler), added CSP header and full AI crawler coverage, and generated evergreen `1200×630` `og-image.webp`.
+
+### Changed
+- **Brand Color System (`#233D59` Deep Ink Navy)**: Replaced the legacy amber palette across the desktop app (`src/App.css`), splashscreen (`splashscreen.html`), character role styling (`relationshipGraph.ts`), and website (`website/src/index.css`) with `#233D59` (light) / `#4F7CAC` (dark) paired with clean neutral white and charcoal-black surfaces.
+- **Minimal Editorial UI Overhaul**: Streamlined `HeaderBar`, `Sidebar`, `Inspector`, `StatusBar`, `EditorStatus`, `ProjectHomeView`, `SettingsView`, `Characters`, `Locations`, `Worldbuilding`, `WritingGoals`, and `Statistics`—removing decorative colored icon boxes, oversized empty-state icons, and redundant icon prefixes while preserving 100% of functionality.
+
+### Fixed
+- **Editor Paragraph Spacing & Typography Inheritance**: Added explicit `.ProseMirror` prose and paragraph spacing styles (`.editor-spacing-normal` / `.editor-spacing-wide`), wired `paragraphSpacingClass` into `Editor.tsx`, and removed hardcoded `font-serif-novel text-base leading-relaxed` overrides so user typography preferences apply accurately.
+- **Clipboard & Paste Handling**: Added capture-phase `Ctrl+Shift+V` detection and `handlePaste` plain-text support (inline single-line and multi-line paragraph insertion), prevented duplicate text from nested blocks (`<blockquote><p>`, `<li><p>`) in `convertHtmlToPlainParagraphs`, and normalized Google Docs/Word bold/italic spans in `keep-format` mode.
+- **MSIX Manifest Metadata**: Corrected display and publisher name properties in `Package.appxmanifest`.
+
+---
+
 ## [4.3.1] - 2026-11-13
 
 ### Added

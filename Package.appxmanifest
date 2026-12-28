@@ -14,7 +14,7 @@
   <Identity
     Name="CarloDandan.WriteIn"
     Publisher="CN=DC57AF89-76EC-4556-9128-6EB06AC795AD"
-    Version="4.3.1.0" />
+    Version="4.4.0.0" />
 
   <Properties>
     <DisplayName>WriteIn</DisplayName>

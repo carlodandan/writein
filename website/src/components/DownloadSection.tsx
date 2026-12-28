@@ -27,10 +27,10 @@ export const DownloadSection: React.FC = () => {
       icon: Monitor,
       badge: 'Recommended',
       desc: 'Standard setup executable with auto-updater, desktop shortcut, and registry deep-link integration.',
-      file: 'WriteIn_4.3.1_x64-setup.exe',
+      file: 'WriteIn_4.4.0_x64-setup.exe',
       size: '~12 MB',
       recommended: true,
-      href: 'https://github.com/carlodandan/writein/releases/download/v4.3.1/WriteIn_4.3.1_x64-setup.exe',
+      href: 'https://github.com/carlodandan/writein/releases/download/v4.4.0/WriteIn_4.4.0_x64-setup.exe',
     },
     {
       title: 'Windows MSI Package',
@@ -38,10 +38,10 @@ export const DownloadSection: React.FC = () => {
       icon: Package,
       badge: 'Standard Installer',
       desc: 'Native Microsoft Windows Installer package with passive installation support for clean setups.',
-      file: 'WriteIn_4.3.1_x64_en-US.msi',
+      file: 'WriteIn_4.4.0_x64_en-US.msi',
       size: '~14 MB',
       recommended: false,
-      href: 'https://github.com/carlodandan/writein/releases/download/v4.3.1/WriteIn_4.3.1_x64_en-US.msi',
+      href: 'https://github.com/carlodandan/writein/releases/download/v4.4.0/WriteIn_4.4.0_x64_en-US.msi',
     },
   ];
 
@@ -52,10 +52,10 @@ export const DownloadSection: React.FC = () => {
       icon: Laptop,
       badge: 'Recommended • Alpha/Beta',
       desc: 'Native build for Apple Silicon Macs (M1, M2, M3, M4).',
-      file: 'WriteIn_4.3.1_aarch64.dmg',
+      file: 'WriteIn_4.4.0_aarch64.dmg',
       arch: 'Apple Silicon (aarch64)',
       recommended: true,
-      href: 'https://github.com/carlodandan/writein/releases/download/v4.3.1/WriteIn_4.3.1_aarch64.dmg',
+      href: 'https://github.com/carlodandan/writein/releases/download/v4.4.0/WriteIn_4.4.0_aarch64.dmg',
     },
     {
       title: 'macOS Intel',
@@ -63,10 +63,10 @@ export const DownloadSection: React.FC = () => {
       icon: Laptop,
       badge: 'Intel x64 • Alpha/Beta',
       desc: 'Native build for Intel-based Macs.',
-      file: 'WriteIn_4.3.1_x64.dmg',
+      file: 'WriteIn_4.4.0_x64.dmg',
       arch: 'Intel (x86_64)',
       recommended: false,
-      href: 'https://github.com/carlodandan/writein/releases/download/v4.3.1/WriteIn_4.3.1_x64.dmg',
+      href: 'https://github.com/carlodandan/writein/releases/download/v4.4.0/WriteIn_4.4.0_x64.dmg',
     },
   ];
 
@@ -77,10 +77,10 @@ export const DownloadSection: React.FC = () => {
       icon: Package,
       badge: '.deb • Alpha/Beta',
       desc: 'Standard .deb package for Ubuntu 22.04+, Debian, Linux Mint, and Pop!_OS.',
-      file: 'WriteIn_4.3.1_amd64.deb',
+      file: 'WriteIn_4.4.0_amd64.deb',
       arch: 'x86_64 / amd64',
       recommended: true,
-      href: 'https://github.com/carlodandan/writein/releases/download/v4.3.1/WriteIn_4.3.1_amd64.deb',
+      href: 'https://github.com/carlodandan/writein/releases/download/v4.4.0/WriteIn_4.4.0_amd64.deb',
     },
     {
       title: 'Standalone AppImage',
@@ -88,10 +88,10 @@ export const DownloadSection: React.FC = () => {
       icon: Terminal,
       badge: 'Portable • Alpha/Beta',
       desc: 'Portable standalone executable for all major Linux distributions.',
-      file: 'WriteIn_4.3.1_amd64.AppImage',
+      file: 'WriteIn_4.4.0_amd64.AppImage',
       arch: 'x86_64 / amd64',
       recommended: false,
-      href: 'https://github.com/carlodandan/writein/releases/download/v4.3.1/WriteIn_4.3.1_amd64.AppImage',
+      href: 'https://github.com/carlodandan/writein/releases/download/v4.4.0/WriteIn_4.4.0_amd64.AppImage',
     },
   ];
 
