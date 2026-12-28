@@ -7,10 +7,6 @@ import {
   Sun,
   Moon,
   Settings,
-  ShieldCheck,
-  BookDown,
-  Upload,
-  Archive,
 } from 'lucide-react';
 import writeIcon from '../../assets/writeicon.png';
 import { useProject } from '../../context/ProjectContext';
@@ -43,31 +39,33 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
   const { isDark, setTheme } = useTheme();
 
   return (
-    <header className="h-12 border-b border-[var(--paper-border)] bg-[var(--paper-surface)] flex items-center justify-between px-4 select-none shrink-0 z-10 transition-colors">
+    <header className="h-11 border-b border-[var(--paper-border)] bg-[var(--paper-surface)] flex items-center justify-between px-4 select-none shrink-0 z-10 transition-colors">
       {/* Left: Brand & Project Switcher */}
-      <div className="flex items-center space-x-3">
-        <div className="flex items-center space-x-2 font-semibold text-base tracking-tight">
-          <img src={writeIcon} alt="WriteIn" className="w-5 h-5 object-contain rounded-xs" />
-          <span className="font-serif-novel text-lg tracking-normal text-[var(--ink-primary)]">WriteIn</span>
+      <div className="flex items-center space-x-2.5 min-w-0">
+        <div className="flex items-center space-x-2 shrink-0">
+          <img src={writeIcon} alt="WriteIn" className="w-4 h-4 object-contain rounded-xs" />
+          <span className="font-serif-novel text-[15px] font-semibold tracking-tight text-[var(--ink-primary)]">
+            WriteIn
+          </span>
         </div>
 
-        <span className="text-[var(--paper-border)]">|</span>
+        <span className="text-[var(--paper-border)]">/</span>
 
         {currentProject ? (
           <button
             onClick={onOpenProjectList}
-            className="flex items-center space-x-2 px-2.5 py-1 rounded-md text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--paper-desk)] transition-colors border border-transparent hover:border-[var(--paper-border)]"
+            className="flex items-center space-x-1.5 px-2 py-1 rounded-md text-xs font-medium text-[var(--ink-primary)] hover:bg-[var(--paper-desk)] transition-colors min-w-0"
             title="Switch or manage projects"
           >
             <span className="truncate max-w-[220px]">{currentProject.title}</span>
-            <ChevronDown className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
+            <ChevronDown className="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" />
           </button>
         ) : (
           <button
             onClick={onOpenNewProject}
-            className="flex items-center space-x-1 px-2.5 py-1 rounded-md text-sm font-medium text-[var(--amber-accent)] hover:bg-[var(--paper-desk)] transition-colors"
+            className="flex items-center space-x-1 px-2 py-1 rounded-md text-xs font-medium text-[var(--amber-accent)] hover:bg-[var(--paper-desk)] transition-colors"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-3.5 h-3.5" />
             <span>New Project</span>
           </button>
         )}
@@ -76,18 +74,20 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
       {/* Center: Search trigger */}
       <div className="flex items-center">
         {(() => {
-          const isMac = typeof navigator !== 'undefined' && /(Mac|iPhone|iPod|iPad)/i.test(navigator.userAgent || navigator.platform);
+          const isMac =
+            typeof navigator !== 'undefined' &&
+            /(Mac|iPhone|iPod|iPad)/i.test(navigator.userAgent || navigator.platform);
           return (
             <button
               onClick={onOpenSearch}
-              className="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-[var(--paper-desk)] hover:bg-[var(--paper-desk-hover)] text-xs text-[var(--ink-muted)] transition-colors border border-[var(--paper-border-subtle)] w-64 justify-between"
+              className="flex items-center space-x-2 px-2.5 py-1 rounded-md bg-[var(--paper-bg)] hover:bg-[var(--paper-desk)] text-xs text-[var(--ink-muted)] transition-colors border border-[var(--paper-border)] w-60 justify-between"
               title={`Global Project Search (${isMac ? '⌘K' : 'Ctrl + K'})`}
             >
               <div className="flex items-center space-x-2">
-                <Search className="w-3.5 h-3.5" />
+                <Search className="w-3.5 h-3.5 opacity-70" />
                 <span>Search project...</span>
               </div>
-              <kbd className="px-1.5 py-0.5 text-[10px] font-mono bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded text-[var(--ink-secondary)]">
+              <kbd className="px-1.5 py-0.5 text-[10px] font-mono bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded text-[var(--ink-muted)]">
                 {isMac ? '⌘K' : 'Ctrl K'}
               </kbd>
             </button>
@@ -95,42 +95,39 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
         })()}
       </div>
 
-      {/* Right: Actions */}
+      {/* Right: Clean Text Actions & Minimal Utility Icons */}
       <div className="flex items-center space-x-1 text-[var(--ink-secondary)]">
         {onOpenCompile && (
           <button
             onClick={onOpenCompile}
-            className="flex items-center space-x-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-[var(--ink-secondary)] hover:bg-[var(--paper-desk)] hover:text-[var(--ink-primary)] transition-colors"
+            className="px-2.5 py-1 rounded-md text-xs font-medium text-[var(--ink-secondary)] hover:bg-[var(--paper-desk)] hover:text-[var(--ink-primary)] transition-colors"
             title="Compile & Export Manuscript"
           >
-            <BookDown className="w-3.5 h-3.5 text-[var(--amber-accent)]" />
-            <span className="hidden sm:inline">Compile</span>
+            Compile
           </button>
         )}
 
         {onOpenImport && (
           <button
             onClick={onOpenImport}
-            className="flex items-center space-x-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-[var(--ink-secondary)] hover:bg-[var(--paper-desk)] hover:text-[var(--ink-primary)] transition-colors"
+            className="px-2.5 py-1 rounded-md text-xs font-medium text-[var(--ink-secondary)] hover:bg-[var(--paper-desk)] hover:text-[var(--ink-primary)] transition-colors"
             title="Import Manuscript Draft"
           >
-            <Upload className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
-            <span className="hidden sm:inline">Import</span>
+            Import
           </button>
         )}
 
         {onOpenBackup && (
           <button
             onClick={onOpenBackup}
-            className="flex items-center space-x-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-[var(--ink-secondary)] hover:bg-[var(--paper-desk)] hover:text-[var(--ink-primary)] transition-colors"
+            className="px-2.5 py-1 rounded-md text-xs font-medium text-[var(--ink-secondary)] hover:bg-[var(--paper-desk)] hover:text-[var(--ink-primary)] transition-colors"
             title="Project Backups & Recovery"
           >
-            <Archive className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
-            <span className="hidden sm:inline">Backup</span>
+            Backup
           </button>
         )}
 
-        <span className="text-[var(--paper-border)] mx-1">|</span>
+        <span className="h-3.5 w-px bg-[var(--paper-border)] mx-1.5" />
 
         <button
           onClick={onToggleDistractionFree}
@@ -138,29 +135,35 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
             isDistractionFree ? 'bg-[var(--paper-desk)] text-[var(--amber-accent)]' : ''
           }`}
           title="Distraction-Free Mode"
+          aria-label="Toggle Distraction-Free Mode"
         >
-          <Maximize2 className="w-4 h-4" />
+          <Maximize2 className="w-3.5 h-3.5" />
         </button>
 
         <button
           onClick={() => setTheme(isDark ? 'light' : 'dark')}
           className="p-1.5 rounded-md hover:bg-[var(--paper-desk)] hover:text-[var(--ink-primary)] transition-colors"
           title={`Switch to ${isDark ? 'Light' : 'Dark'} theme`}
+          aria-label={`Switch to ${isDark ? 'Light' : 'Dark'} theme`}
         >
-          {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
+          {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
         </button>
 
         <button
           onClick={onOpenSettings}
           className="p-1.5 rounded-md hover:bg-[var(--paper-desk)] hover:text-[var(--ink-primary)] transition-colors"
           title="Settings"
+          aria-label="Settings"
         >
-          <Settings className="w-4 h-4" />
+          <Settings className="w-3.5 h-3.5" />
         </button>
 
-        <div className="ml-2 pl-2 border-l border-[var(--paper-border)] flex items-center space-x-1.5 text-xs text-[var(--ink-muted)]">
-          <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-          <span className="text-[11px] font-medium hidden md:inline">Offline</span>
+        <div
+          className="ml-1.5 pl-2.5 border-l border-[var(--paper-border)] hidden md:flex items-center space-x-1.5 text-[11px] text-[var(--ink-muted)]"
+          title="100% Local Offline Storage"
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+          <span>Offline</span>
         </div>
       </div>
     </header>

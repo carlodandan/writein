@@ -1,20 +1,9 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import {
-  Globe,
   Plus,
   Search,
-  BookOpen,
   Edit2,
   Trash2,
-  Calendar,
-  Sparkles,
-  Landmark,
-  Cpu,
-  Shield,
-  Sun,
-  Map,
-  Scale,
-  Scroll,
 } from 'lucide-react';
 import { useProject } from '../../../context/ProjectContext';
 import { worldbuildingService } from '../../../services/worldbuildingService';
@@ -25,19 +14,6 @@ import {
   WorldbuildingEntry,
 } from '../../../types/worldbuilding';
 import { WorldbuildingFormModal } from './WorldbuildingFormModal';
-
-const CATEGORY_ICONS: Record<string, React.ElementType> = {
-  All: Globe,
-  History: Scroll,
-  Culture: Landmark,
-  'Magic System': Sparkles,
-  Technology: Cpu,
-  Factions: Shield,
-  Religion: Sun,
-  Geography: Map,
-  'Lore & Rules': Scale,
-  General: BookOpen,
-};
 
 export const WorldbuildingWorkspace: React.FC = () => {
   const { currentProject } = useProject();
@@ -162,30 +138,21 @@ export const WorldbuildingWorkspace: React.FC = () => {
                 'General',
               ] as const
             ).map((cat) => {
-              const Icon = CATEGORY_ICONS[cat] || Globe;
               const count = categoryCounts[cat] || 0;
               const isActive = selectedCategory === cat;
-
               return (
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`w-full flex items-center justify-between px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+                  className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs transition-colors ${
                     isActive
-                      ? 'bg-[var(--paper-surface)] text-[var(--amber-accent)] border border-[var(--paper-border-subtle)] font-bold shadow-2xs'
-                      : 'text-[var(--ink-secondary)] hover:bg-[var(--paper-desk-hover)] hover:text-[var(--ink-primary)]'
+                      ? 'bg-[var(--paper-surface)] text-[var(--ink-primary)] border border-[var(--paper-border)] font-medium'
+                      : 'text-[var(--ink-secondary)] hover:bg-[var(--paper-desk-hover)] hover:text-[var(--ink-primary)] border border-transparent'
                   }`}
                 >
-                  <div className="flex items-center space-x-2 truncate">
-                    <Icon
-                      className={`w-3.5 h-3.5 shrink-0 ${
-                        isActive ? 'text-[var(--amber-accent)]' : 'text-[var(--ink-muted)]'
-                      }`}
-                    />
-                    <span className="truncate">{cat}</span>
-                  </div>
+                  <span className="truncate">{cat}</span>
                   {count > 0 && (
-                    <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[var(--paper-surface)] border border-[var(--paper-border)] text-[var(--ink-muted)]">
+                    <span className="text-[10px] font-mono tabular-nums text-[var(--ink-muted)]">
                       {count}
                     </span>
                   )}
@@ -200,9 +167,9 @@ export const WorldbuildingWorkspace: React.FC = () => {
             setEditingEntry(null);
             setIsFormOpen(true);
           }}
-          className="w-full flex items-center justify-center space-x-1.5 py-2 px-3 rounded-lg bg-[var(--amber-accent)] text-stone-900 text-xs font-semibold hover:brightness-105 transition-all shadow-xs"
+          className="w-full flex items-center justify-center space-x-1.5 py-2 px-3 rounded-md bg-[var(--amber-accent)] hover:bg-[var(--amber-accent-hover)] text-white text-xs font-medium transition-colors"
         >
-          <Plus className="w-4 h-4" />
+          <Plus className="w-3.5 h-3.5" />
           <span>New Article</span>
         </button>
       </div>
@@ -259,9 +226,8 @@ export const WorldbuildingWorkspace: React.FC = () => {
                     <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--amber-accent)] font-semibold">
                       {item.category}
                     </span>
-                    <span className="text-[10px] text-[var(--ink-muted)] flex items-center space-x-1">
-                      <Calendar className="w-2.5 h-2.5" />
-                      <span>{new Date(item.updated_at).toLocaleDateString()}</span>
+                    <span className="text-[10px] font-mono text-[var(--ink-muted)]">
+                      {new Date(item.updated_at).toLocaleDateString()}
                     </span>
                   </div>
                   <h4 className="font-serif-novel text-xs font-bold text-[var(--ink-primary)] truncate">

@@ -4,7 +4,6 @@ import {
   ZoomOut,
   RotateCcw,
   Plus,
-  HeartHandshake,
   Users,
   Maximize2,
   Move,
@@ -379,9 +378,9 @@ export const CharacterRelationshipMap: React.FC<CharacterRelationshipMapProps> =
           </div>
           <button
             onClick={onOpenNewCharacterModal}
-            className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-lg bg-[var(--amber-accent)] text-stone-900 text-xs font-semibold hover:brightness-105 transition-all shadow-xs"
+            className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-md bg-[var(--amber-accent)] hover:bg-[var(--amber-accent-hover)] text-white text-xs font-medium transition-colors"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-3.5 h-3.5" />
             <span>Create Character</span>
           </button>
         </div>
@@ -395,10 +394,9 @@ export const CharacterRelationshipMap: React.FC<CharacterRelationshipMapProps> =
       <div className="absolute top-4 left-4 z-10 flex items-center space-x-1.5 bg-[var(--paper-surface)]/95 backdrop-blur-md border border-[var(--paper-border)] p-1.5 rounded-xl shadow-md">
         <button
           onClick={onOpenNewRelationshipModal}
-          className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-[var(--amber-accent)] text-stone-900 text-xs font-semibold hover:brightness-105 transition-all shadow-xs mr-1"
+          className="px-3 py-1.5 rounded-md bg-[var(--amber-accent)] hover:bg-[var(--amber-accent-hover)] text-white text-xs font-medium transition-colors mr-1"
         >
-          <HeartHandshake className="w-3.5 h-3.5" />
-          <span>+ Link Characters</span>
+          + Link Characters
         </button>
 
         <div className="h-4 w-px bg-[var(--paper-border)]" />

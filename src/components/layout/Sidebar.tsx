@@ -60,10 +60,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
   ];
 
   return (
-    <aside className="w-60 border-r border-[var(--paper-border)] bg-[var(--paper-desk)] flex flex-col justify-between select-none shrink-0 transition-colors">
+    <aside className="w-56 border-r border-[var(--paper-border)] bg-[var(--paper-desk)] flex flex-col justify-between select-none shrink-0 transition-colors">
       {/* Top Nav Items */}
-      <div className="p-3 space-y-1">
-        <div className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+      <div className="p-2.5 space-y-1 overflow-y-auto">
+        <div className="px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-widest text-[var(--ink-muted)] truncate">
           {currentProject?.title || 'No Project'}
         </div>
 
@@ -75,19 +75,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <button
                 key={item.id}
                 onClick={() => onSelectTab(item.id as ActiveNavTab)}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-[13px] transition-colors ${
                   isActive
-                    ? 'bg-[var(--paper-surface)] text-[var(--amber-accent)] shadow-xs border border-[var(--paper-border-subtle)]'
-                    : 'text-[var(--ink-secondary)] hover:bg-[var(--paper-desk-hover)] hover:text-[var(--ink-primary)]'
+                    ? 'bg-[var(--paper-surface)] text-[var(--ink-primary)] font-medium border border-[var(--paper-border)]'
+                    : 'text-[var(--ink-secondary)] hover:bg-[var(--paper-desk-hover)] hover:text-[var(--ink-primary)] border border-transparent'
                 }`}
               >
-                <div className="flex items-center space-x-2.5">
+                <div className="flex items-center space-x-2.5 min-w-0">
                   <Icon
-                    className={`w-4 h-4 ${
+                    className={`w-3.5 h-3.5 shrink-0 ${
                       isActive ? 'text-[var(--amber-accent)]' : 'text-[var(--ink-muted)]'
                     }`}
                   />
-                  <span>{item.label}</span>
+                  <span className="truncate">{item.label}</span>
                 </div>
                 {item.badge && (
                   <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-[var(--paper-surface)] border border-[var(--paper-border)] text-[var(--ink-muted)]">
@@ -101,36 +101,36 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Bottom Nav Items */}
-      <div className="p-3 border-t border-[var(--paper-border)] space-y-0.5">
+      <div className="p-2.5 border-t border-[var(--paper-border)] space-y-0.5">
         <button
           onClick={onOpenProjects}
-          className="w-full flex items-center space-x-2.5 px-3 py-2 rounded-md text-sm font-medium text-[var(--ink-secondary)] hover:bg-[var(--paper-desk-hover)] hover:text-[var(--ink-primary)] transition-colors"
+          className="w-full flex items-center space-x-2.5 px-2.5 py-1.5 rounded-md text-[13px] text-[var(--ink-secondary)] hover:bg-[var(--paper-desk-hover)] hover:text-[var(--ink-primary)] transition-colors"
         >
-          <FolderOpen className="w-4 h-4 text-[var(--ink-muted)]" />
+          <FolderOpen className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
           <span>All Projects</span>
         </button>
 
         <button
           onClick={() => onSelectTab('trash')}
-          className={`w-full flex items-center space-x-2.5 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+          className={`w-full flex items-center space-x-2.5 px-2.5 py-1.5 rounded-md text-[13px] transition-colors ${
             activeTab === 'trash'
-              ? 'bg-[var(--paper-surface)] text-[var(--ink-primary)]'
-              : 'text-[var(--ink-secondary)] hover:bg-[var(--paper-desk-hover)] hover:text-[var(--ink-primary)]'
+              ? 'bg-[var(--paper-surface)] text-[var(--ink-primary)] font-medium border border-[var(--paper-border)]'
+              : 'text-[var(--ink-secondary)] hover:bg-[var(--paper-desk-hover)] hover:text-[var(--ink-primary)] border border-transparent'
           }`}
         >
-          <Trash2 className="w-4 h-4 text-[var(--ink-muted)]" />
+          <Trash2 className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
           <span>Trash</span>
         </button>
 
         <button
           onClick={() => onSelectTab('settings')}
-          className={`w-full flex items-center space-x-2.5 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+          className={`w-full flex items-center space-x-2.5 px-2.5 py-1.5 rounded-md text-[13px] transition-colors ${
             activeTab === 'settings'
-              ? 'bg-[var(--paper-surface)] text-[var(--ink-primary)]'
-              : 'text-[var(--ink-secondary)] hover:bg-[var(--paper-desk-hover)] hover:text-[var(--ink-primary)]'
+              ? 'bg-[var(--paper-surface)] text-[var(--ink-primary)] font-medium border border-[var(--paper-border)]'
+              : 'text-[var(--ink-secondary)] hover:bg-[var(--paper-desk-hover)] hover:text-[var(--ink-primary)] border border-transparent'
           }`}
         >
-          <Settings className="w-4 h-4 text-[var(--ink-muted)]" />
+          <Settings className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
           <span>Preferences</span>
         </button>
       </div>
