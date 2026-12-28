@@ -8,6 +8,7 @@ import {
   ClipboardPaste,
 } from 'lucide-react';
 import type { EditorPreferences } from '../../types/phase5';
+import { useAccessibleDialog } from '../../hooks/useAccessibleDialog';
 
 interface EditorPreferencesPanelProps {
   isOpen: boolean;
@@ -27,24 +28,31 @@ export const EditorPreferencesPanel: React.FC<EditorPreferencesPanelProps> = ({
   onUpdatePreference,
   onResetPreferences,
 }) => {
+  const { dialogProps, titleId } = useAccessibleDialog({ isOpen, onClose });
+
   if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/30 backdrop-blur-xs transition-opacity animate-in fade-in">
-      <div className="w-full max-w-md bg-[var(--paper-surface)] border-l border-[var(--paper-border)] h-full shadow-2xl flex flex-col">
+      <div
+        {...dialogProps}
+        className="w-full max-w-md bg-[var(--paper-surface)] border-l border-[var(--paper-border)] h-full shadow-2xl flex flex-col focus:outline-hidden"
+      >
         {/* Header */}
         <div className="h-14 border-b border-[var(--paper-border)] px-5 flex items-center justify-between">
           <div className="flex items-center space-x-2.5">
-            <SlidersHorizontal className="w-5 h-5 text-[var(--amber-accent)]" />
-            <h2 className="font-serif-novel text-lg font-bold text-[var(--ink-primary)]">
+            <SlidersHorizontal aria-hidden="true" className="w-4 h-4 text-[var(--amber-accent)]" />
+            <h2 id={titleId} className="font-serif-novel text-lg font-bold text-[var(--ink-primary)]">
               Editor Preferences
             </h2>
           </div>
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Close Editor Preferences"
             className="p-1.5 rounded-md text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--paper-desk-hover)] transition-colors"
           >
-            <X className="w-5 h-5" />
+            <X aria-hidden="true" className="w-5 h-5" />
           </button>
         </div>
 
@@ -274,13 +282,31 @@ export const EditorPreferencesPanel: React.FC<EditorPreferencesPanelProps> = ({
             </div>
           </div>
 
-          {/* Focus & Immersion Section */}
+          {/* Focus & Reading Accessibility Section */}
           <div className="space-y-3 pt-3 border-t border-[var(--paper-border-subtle)]">
             <div className="flex items-center space-x-2 text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
-              <span>Immersion</span>
+              <span>Immersion &amp; Accessibility</span>
             </div>
 
-            <div className="flex items-center justify-between p-3 rounded-lg border border-[var(--paper-border-subtle)] bg-[var(--paper-desk)]">
+            <div className="flex items-center justify-between gap-3 p-3 rounded-lg border border-[var(--paper-border-subtle)] bg-[var(--paper-desk)]">
+              <div>
+                <div className="text-xs font-medium text-[var(--ink-primary)]">
+                  Dyslexia-Friendly Reading Mode
+                </div>
+                <div className="text-[11px] text-[var(--ink-muted)]">
+                  Uses open humanist letterforms, wider letter &amp; word spacing, and left-aligned prose
+                </div>
+              </div>
+              <input
+                type="checkbox"
+                aria-label="Dyslexia-Friendly Reading Mode"
+                checked={Boolean(preferences.dyslexiaFriendly)}
+                onChange={(e) => onUpdatePreference('dyslexiaFriendly', e.target.checked)}
+                className="w-4 h-4 accent-[var(--amber-accent)] rounded cursor-pointer shrink-0"
+              />
+            </div>
+
+            <div className="flex items-center justify-between gap-3 p-3 rounded-lg border border-[var(--paper-border-subtle)] bg-[var(--paper-desk)]">
               <div>
                 <div className="text-xs font-medium text-[var(--ink-primary)]">
                   Typewriter Scrolling
@@ -291,9 +317,10 @@ export const EditorPreferencesPanel: React.FC<EditorPreferencesPanelProps> = ({
               </div>
               <input
                 type="checkbox"
+                aria-label="Typewriter Scrolling"
                 checked={preferences.typewriterMode}
                 onChange={(e) => onUpdatePreference('typewriterMode', e.target.checked)}
-                className="w-4 h-4 accent-[var(--amber-accent)] rounded cursor-pointer"
+                className="w-4 h-4 accent-[var(--amber-accent)] rounded cursor-pointer shrink-0"
               />
             </div>
           </div>

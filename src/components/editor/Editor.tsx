@@ -12,6 +12,7 @@ import { useManuscript } from '../../context/ManuscriptContext';
 import { useProject } from '../../context/ProjectContext';
 import { useEditorPreferences } from '../../hooks/useEditorPreferences';
 import { useWritingSession } from '../../hooks/useWritingSession';
+import { useReadAloud } from '../../hooks/useReadAloud';
 import { versionService } from '../../services/versionService';
 import { countWordsAndCharacters } from '../../utils/wordCount';
 import { sanitizePastedHTML } from '../../utils/pasteSanitizer';
@@ -47,7 +48,14 @@ export const Editor: React.FC<EditorProps> = ({ isDistractionFree = false }) => 
     containerMaxWidth,
     fontFamilyClass,
     lineHeightClass,
+    dyslexiaClass,
   } = useEditorPreferences();
+
+  const {
+    isSupported: isReadAloudSupported,
+    isSpeaking: isReadingAloud,
+    toggleSpeak,
+  } = useReadAloud(activeNode?.id);
 
   const { sessionWords } = useWritingSession({
     projectId: currentProject?.id,
@@ -259,6 +267,18 @@ export const Editor: React.FC<EditorProps> = ({ isDistractionFree = false }) => 
           isFindOpen={isFindOpen}
           onToggleHistory={() => setIsHistoryOpen(true)}
           onTogglePreferences={() => setIsPreferencesOpen(true)}
+          onToggleReadAloud={
+            isReadAloudSupported
+              ? () => {
+                  if (!editor) return;
+                  const { from, to } = editor.state.selection;
+                  const selected =
+                    from !== to ? editor.state.doc.textBetween(from, to, ' ') : '';
+                  toggleSpeak(selected || editor.getText());
+                }
+              : undefined
+          }
+          isReadingAloud={isReadingAloud}
         />
       )}
 
@@ -272,7 +292,7 @@ export const Editor: React.FC<EditorProps> = ({ isDistractionFree = false }) => 
       {/* Writing Surface */}
       <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-8 sm:py-10">
         <div
-          className={`mx-auto w-full bg-[var(--paper-surface)] border border-[var(--paper-border)] shadow-xs rounded-xl transition-all duration-200 min-h-full h-fit flex flex-col ${containerMaxWidth} ${fontFamilyClass} ${lineHeightClass} ${
+          className={`mx-auto w-full bg-[var(--paper-surface)] border border-[var(--paper-border)] shadow-xs rounded-xl transition-all duration-200 min-h-full h-fit flex flex-col ${containerMaxWidth} ${fontFamilyClass} ${lineHeightClass} ${dyslexiaClass} ${
             isDistractionFree
               ? 'p-12 sm:p-16 md:p-20 mb-8 sm:mb-12'
               : 'p-8 sm:p-12 md:p-14 mb-8 sm:mb-12'

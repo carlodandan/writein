@@ -21,6 +21,8 @@ import {
   Search,
   History,
   SlidersHorizontal,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 
 interface EditorToolbarProps {
@@ -29,6 +31,8 @@ interface EditorToolbarProps {
   isFindOpen: boolean;
   onToggleHistory?: () => void;
   onTogglePreferences?: () => void;
+  onToggleReadAloud?: () => void;
+  isReadingAloud?: boolean;
 }
 
 export const EditorToolbar: React.FC<EditorToolbarProps> = ({
@@ -37,6 +41,8 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = ({
   isFindOpen,
   onToggleHistory,
   onTogglePreferences,
+  onToggleReadAloud,
+  isReadingAloud = false,
 }) => {
   if (!editor) return null;
 
@@ -277,8 +283,25 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = ({
         <Redo aria-hidden="true" className="w-4 h-4" />
       </button>
 
-      {/* Find, History & Preferences */}
+      {/* Find, Read Aloud, History & Preferences */}
       <div className="ml-auto flex items-center space-x-0.5">
+        {onToggleReadAloud && (
+          <button
+            type="button"
+            onClick={onToggleReadAloud}
+            className={btnClass(isReadingAloud)}
+            title={isReadingAloud ? 'Stop Reading Aloud' : 'Read Aloud (Proofread by Ear)'}
+            aria-label={isReadingAloud ? 'Stop Reading Aloud' : 'Read Aloud'}
+            aria-pressed={isReadingAloud}
+          >
+            {isReadingAloud ? (
+              <VolumeX aria-hidden="true" className="w-4 h-4" />
+            ) : (
+              <Volume2 aria-hidden="true" className="w-4 h-4" />
+            )}
+          </button>
+        )}
+
         {onToggleHistory && (
           <button
             type="button"

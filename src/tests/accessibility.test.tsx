@@ -5,8 +5,11 @@ import { EditorToolbar } from '../components/editor/EditorToolbar';
 import { EditorStatus } from '../components/editor/EditorStatus';
 import { StatusBar } from '../components/layout/StatusBar';
 import { ProjectProvider } from '../context/ProjectContext';
+import { ThemeProvider, useTheme } from '../context/ThemeContext';
 import { useAccessibleDialog } from '../hooks/useAccessibleDialog';
 import { CharacterRelationshipMap } from '../components/story/characters/CharacterRelationshipMap';
+import { EditorPreferencesPanel } from '../components/editor/EditorPreferencesPanel';
+import { DEFAULT_EDITOR_PREFERENCES } from '../types/phase5';
 import type { Character, CharacterRelationshipWithNames } from '../types/character';
 
 function createMockEditor(activeMarks: Record<string, boolean> = {}) {
@@ -253,5 +256,97 @@ describe('Accessibility Phase 2 — Keyboard & Screen Reader Parity', () => {
     const editBtn = screen.getByRole('button', { name: 'Edit' });
     fireEvent.click(editBtn);
     expect(onEditRelationship).toHaveBeenCalledWith(relationships[0]);
+  });
+});
+
+function HighContrastToggleProbe() {
+  const { highContrast, setHighContrast } = useTheme();
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={highContrast}
+      onClick={() => setHighContrast(!highContrast)}
+    >
+      Toggle High Contrast
+    </button>
+  );
+}
+
+describe('Accessibility Phase 3 — Writer Accessibility Preferences', () => {
+  it('toggles high-contrast class on documentElement and persists preference', () => {
+    localStorage.removeItem('writein_high_contrast');
+    document.documentElement.classList.remove('high-contrast');
+
+    render(
+      <ThemeProvider>
+        <HighContrastToggleProbe />
+      </ThemeProvider>
+    );
+
+    const toggle = screen.getByRole('switch', { name: 'Toggle High Contrast' });
+    expect(toggle.getAttribute('aria-checked')).toBe('false');
+    expect(document.documentElement.classList.contains('high-contrast')).toBe(false);
+
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute('aria-checked')).toBe('true');
+    expect(document.documentElement.classList.contains('high-contrast')).toBe(true);
+    expect(localStorage.getItem('writein_high_contrast')).toBe('true');
+
+    fireEvent.click(toggle);
+    expect(document.documentElement.classList.contains('high-contrast')).toBe(false);
+  });
+
+  it('exposes Dyslexia-Friendly Reading Mode toggle in EditorPreferencesPanel', () => {
+    const onUpdate = vi.fn();
+    render(
+      <EditorPreferencesPanel
+        isOpen={true}
+        onClose={vi.fn()}
+        preferences={{ ...DEFAULT_EDITOR_PREFERENCES, dyslexiaFriendly: false }}
+        onUpdatePreference={onUpdate}
+        onResetPreferences={vi.fn()}
+      />
+    );
+
+    const dialog = screen.getByRole('dialog', { name: 'Editor Preferences' });
+    expect(dialog.getAttribute('aria-modal')).toBe('true');
+
+    const dyslexiaCheckbox = screen.getByRole('checkbox', {
+      name: 'Dyslexia-Friendly Reading Mode',
+    });
+    fireEvent.click(dyslexiaCheckbox);
+    expect(onUpdate).toHaveBeenCalledWith('dyslexiaFriendly', true);
+  });
+
+  it('exposes accessible Read Aloud toggle button in EditorToolbar', () => {
+    const onToggleReadAloud = vi.fn();
+    const editor = createMockEditor();
+    const { rerender } = render(
+      <EditorToolbar
+        editor={editor}
+        onToggleFind={vi.fn()}
+        isFindOpen={false}
+        onToggleReadAloud={onToggleReadAloud}
+        isReadingAloud={false}
+      />
+    );
+
+    const readBtn = screen.getByRole('button', { name: 'Read Aloud' });
+    expect(readBtn.getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(readBtn);
+    expect(onToggleReadAloud).toHaveBeenCalledTimes(1);
+
+    rerender(
+      <EditorToolbar
+        editor={editor}
+        onToggleFind={vi.fn()}
+        isFindOpen={false}
+        onToggleReadAloud={onToggleReadAloud}
+        isReadingAloud={true}
+      />
+    );
+    const stopBtn = screen.getByRole('button', { name: 'Stop Reading Aloud' });
+    expect(stopBtn.getAttribute('aria-pressed')).toBe('true');
   });
 });

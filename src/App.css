@@ -35,6 +35,41 @@
     --amber-soft-border: #2C4969;
   }
 
+  /* User-selectable High-Contrast Mode (WCAG AAA contrast for Light & Dark) */
+  .high-contrast {
+    --paper-bg: #FFFFFF;
+    --paper-surface: #FFFFFF;
+    --paper-desk: #F2F4F7;
+    --paper-desk-hover: #E2E7EE;
+    --paper-border: #49525C;
+    --paper-border-subtle: #737D88;
+    --ink-primary: #000000;
+    --ink-secondary: #181C20;
+    --ink-muted: #343C44;
+    --ink-faint: #525B66;
+    --amber-accent: #142B44;
+    --amber-accent-hover: #0B1B2D;
+    --amber-soft: #DCE8F5;
+    --amber-soft-border: #142B44;
+  }
+
+  .dark.high-contrast {
+    --paper-bg: #000000;
+    --paper-surface: #0A0C0F;
+    --paper-desk: #000000;
+    --paper-desk-hover: #1A1F26;
+    --paper-border: #9AA5B1;
+    --paper-border-subtle: #6E7885;
+    --ink-primary: #FFFFFF;
+    --ink-secondary: #EEF2F6;
+    --ink-muted: #CBD2D9;
+    --ink-faint: #9AA5B1;
+    --amber-accent: #7EB0E6;
+    --amber-accent-hover: #9BC4F0;
+    --amber-soft: #10253B;
+    --amber-soft-border: #7EB0E6;
+  }
+
   body {
     background-color: var(--paper-bg);
     color: var(--ink-primary);
@@ -114,6 +149,16 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Dyslexia-Friendly Reading Mode: open humanist letterforms, wider tracking & word spacing, left-aligned */
+.dyslexia-friendly,
+.dyslexia-friendly .ProseMirror {
+  font-family: "Atkinson Hyperlegible", "Verdana", "Tahoma", "Segoe UI", sans-serif !important;
+  letter-spacing: 0.04em;
+  word-spacing: 0.12em;
+  line-height: 1.9 !important;
+  text-align: left !important;
 }
 
 /* Custom subtle scrollbar for desk theme */

@@ -6,6 +6,8 @@ interface ThemeContextType {
   theme: ThemeMode;
   setTheme: (theme: ThemeMode) => void;
   isDark: boolean;
+  highContrast: boolean;
+  setHighContrast: (enabled: boolean) => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -13,6 +15,10 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setThemeState] = useState<ThemeMode>(() => {
     return (localStorage.getItem('writein_theme') as ThemeMode) || 'light';
+  });
+
+  const [highContrast, setHighContrastState] = useState<boolean>(() => {
+    return localStorage.getItem('writein_high_contrast') === 'true';
   });
 
   const [isDark, setIsDark] = useState<boolean>(false);
@@ -45,12 +51,27 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, [theme]);
 
+  useEffect(() => {
+    if (highContrast) {
+      document.documentElement.classList.add('high-contrast');
+    } else {
+      document.documentElement.classList.remove('high-contrast');
+    }
+    localStorage.setItem('writein_high_contrast', String(highContrast));
+  }, [highContrast]);
+
   const setTheme = (t: ThemeMode) => {
     setThemeState(t);
   };
 
+  const setHighContrast = (enabled: boolean) => {
+    setHighContrastState(enabled);
+  };
+
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, isDark }}>
+    <ThemeContext.Provider
+      value={{ theme, setTheme, isDark, highContrast, setHighContrast }}
+    >
       {children}
     </ThemeContext.Provider>
   );

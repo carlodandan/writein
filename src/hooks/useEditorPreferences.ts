@@ -127,5 +127,6 @@ export function useEditorPreferences() {
     fontFamilyClass: getFontFamilyClass(),
     lineHeightClass: getLineHeightClass(),
     paragraphSpacingClass: getParagraphSpacingClass(),
+    dyslexiaClass: preferences.dyslexiaFriendly ? 'dyslexia-friendly' : '',
   };
 }
